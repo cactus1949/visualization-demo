@@ -1,0 +1,55 @@
+{
+  "color": {
+    "primary": { "$type": "color", "$value": "#FF6A6C", "$description": "Q/ZTT 4004 4.1.1 PC端红色主题" },
+    "primaryActive": { "$type": "color", "$value": "rgba(255, 106, 108, 0.8)", "$description": "按钮点击 80%" },
+    "primaryHover": { "$type": "color", "$value": "rgba(255, 106, 108, 0.6)", "$description": "按钮悬停 60%" },
+    "primaryDisabled": { "$type": "color", "$value": "rgba(255, 106, 108, 0.4)", "$description": "按钮禁用背景 40%" },
+    "primaryTint": { "$type": "color", "$value": "rgba(255, 106, 108, 0.1)", "$description": "列表悬停背景 10%" },
+    "primaryText": { "$type": "color", "$value": "#FFFFFF" },
+
+    "success": { "$type": "color", "$value": "#52C41A" },
+    "successBg": { "$type": "color", "$value": "#F6FFED" },
+    "successBorder": { "$type": "color", "$value": "#B7EB8F" },
+
+    "warning": { "$type": "color", "$value": "#FFA940" },
+    "warningBg": { "$type": "color", "$value": "#FFFBE6" },
+    "warningBorder": { "$type": "color", "$value": "#FFE58F" },
+
+    "danger": { "$type": "color", "$value": "#FF6A6C" },
+    "dangerBg": { "$type": "color", "$value": "#FFF1F0" },
+    "dangerBorder": { "$type": "color", "$value": "#FFA39E" },
+
+    "info": { "$type": "color", "$value": "#1890FF" },
+    "infoMuted": { "$type": "color", "$value": "#909399" },
+    "infoBg": { "$type": "color", "$value": "#E6F7FF" },
+    "infoBorder": { "$type": "color", "$value": "#91D5FF" },
+
+    "navBg": { "$type": "color", "$value": "#20222A", "$description": "图 4.6 导航背景色" },
+    "navText": { "$type": "color", "$value": "#FFFFFF" },
+    "bgPage": { "$type": "color", "$value": "#F5F7FA", "$description": "图 4.6 页面背景/表头背景/输入框禁用背景" },
+    "bgSurface": { "$type": "color", "$value": "#FFFFFF" },
+    "bgOverlay": { "$type": "color", "$value": "#FFFFFF" },
+    "bgSubtle": { "$type": "color", "$value": "#F5F7FA" },
+
+    "textPrimary": { "$type": "color", "$value": "#303133", "$description": "主要文字、标题、表头" },
+    "textRegular": { "$type": "color", "$value": "#606266", "$description": "次要文字、应用正文" },
+    "textSecondary": { "$type": "color", "$value": "#909399", "$description": "辅助说明文字" },
+    "textDisabled": { "$type": "color", "$value": "#C0C4CC", "$description": "悬浮边框、开关、置灰数据" },
+
+    "border": { "$type": "color", "$value": "#DCDFE6", "$description": "输入框边框" },
+    "borderHover": { "$type": "color", "$value": "#C0C4CC", "$description": "输入框悬浮边框" },
+    "borderFocus": { "$type": "color", "$value": "#A9A9A9", "$description": "8.3.2 输入框正在输入边框" },
+    "divider": { "$type": "color", "$value": "#EBEEF5", "$description": "分割线、表格边框" },
+    "scrollbar": { "$type": "color", "$value": "#DCDFE6", "$description": "9.13 滚动条颜色" }
+  },
+  "shadow": {
+    "sm": { "$type": "shadow", "$value": "0 1px 4px 0 rgb(0 0 0 / 8%)", "$description": "4.5.1 小投影：卡片、页面区分" },
+    "lg": { "$type": "shadow", "$value": "0 3px 10px 2px rgb(0 0 0 / 5%)", "$description": "4.5.2 大投影：首页、统计分析" },
+    "dialog": { "$type": "shadow", "$value": "0 2px 12px 0 rgb(0 0 0 / 10%)", "$description": "4.5.3 弹窗类投影" }
+  },
+  "page": {
+    "padding": { "$type": "dimension", "$value": "24px", "$description": "PC 端 W4 页面四周间距 24px" },
+    "menuItemHeight": { "$type": "dimension", "$value": "50px", "$description": "PC 端侧边导航行高 50px" },
+    "btnMinWidth": { "$type": "dimension", "$value": "60px", "$description": "PC 端常规按钮最小宽度 60px" }
+  }
+}

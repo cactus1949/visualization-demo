@@ -1,0 +1,55 @@
+{
+  "color": {
+    "primary": { "$type": "color", "$value": "#4F9FFF", "$description": "Q/ZTT 4003 4.1.1 大屏蓝色主题" },
+    "primaryActive": { "$type": "color", "$value": "rgba(79, 159, 255, 0.8)", "$description": "按钮点击 80%" },
+    "primaryHover": { "$type": "color", "$value": "rgba(79, 159, 255, 0.6)", "$description": "按钮悬停 60%" },
+    "primaryDisabled": { "$type": "color", "$value": "rgba(79, 159, 255, 0.4)", "$description": "按钮禁用、列表悬停背景 40%" },
+    "primaryTint": { "$type": "color", "$value": "rgba(79, 159, 255, 0.18)", "$description": "大屏行/选项悬浮背景" },
+    "primaryText": { "$type": "color", "$value": "#E8F3FE" },
+
+    "success": { "$type": "color", "$value": "#15BD94", "$description": "图 4.4 大屏成功信息" },
+    "successBg": { "$type": "color", "$value": "rgba(21, 189, 148, 0.16)" },
+    "successBorder": { "$type": "color", "$value": "rgba(21, 189, 148, 0.45)" },
+
+    "warning": { "$type": "color", "$value": "#FB913C", "$description": "图 4.4 大屏警告信息" },
+    "warningBg": { "$type": "color", "$value": "rgba(251, 145, 60, 0.16)" },
+    "warningBorder": { "$type": "color", "$value": "rgba(251, 145, 60, 0.45)" },
+
+    "danger": { "$type": "color", "$value": "#ED5158", "$description": "图 4.4 大屏危险信息" },
+    "dangerBg": { "$type": "color", "$value": "rgba(237, 81, 88, 0.16)" },
+    "dangerBorder": { "$type": "color", "$value": "rgba(237, 81, 88, 0.45)" },
+
+    "info": { "$type": "color", "$value": "#4F9FFF" },
+    "infoMuted": { "$type": "color", "$value": "#909399" },
+    "infoBg": { "$type": "color", "$value": "rgba(79, 159, 255, 0.16)" },
+    "infoBorder": { "$type": "color", "$value": "rgba(79, 159, 255, 0.45)" },
+
+    "navBg": { "$type": "color", "$value": "#0D1829" },
+    "navText": { "$type": "color", "$value": "#E8F3FE" },
+    "bgPage": { "$type": "color", "$value": "#0B1320" },
+    "bgSurface": { "$type": "color", "$value": "#111E33" },
+    "bgOverlay": { "$type": "color", "$value": "#15253E" },
+    "bgSubtle": { "$type": "color", "$value": "rgba(79, 159, 255, 0.12)" },
+
+    "textPrimary": { "$type": "color", "$value": "#E8F3FE", "$description": "图 4.8 主要文字、标题、正文、按钮文字" },
+    "textRegular": { "$type": "color", "$value": "rgba(232, 243, 254, 0.85)" },
+    "textSecondary": { "$type": "color", "$value": "rgba(232, 243, 254, 0.7)", "$description": "图 4.8 次要文字、二级正文 70%" },
+    "textDisabled": { "$type": "color", "$value": "rgba(232, 243, 254, 0.4)", "$description": "图 4.8 置灰、禁用 40%" },
+
+    "border": { "$type": "color", "$value": "rgba(79, 159, 255, 0.28)" },
+    "borderHover": { "$type": "color", "$value": "rgba(79, 159, 255, 0.6)", "$description": "8.3.3.2 输入框悬停边框 60%" },
+    "borderFocus": { "$type": "color", "$value": "#4F9FFF", "$description": "8.3.3.3 输入框点击边框 主题色" },
+    "divider": { "$type": "color", "$value": "rgba(232, 243, 254, 0.2)", "$description": "5.5.1 分割线：主要文字-20%" },
+    "scrollbar": { "$type": "color", "$value": "rgba(79, 159, 255, 0.4)", "$description": "9.13 滚动条：主题色-40%" }
+  },
+  "shadow": {
+    "sm": { "$type": "shadow", "$value": "0 2px 8px 0 rgb(0 0 0 / 32%)" },
+    "lg": { "$type": "shadow", "$value": "0 6px 18px 2px rgb(0 0 0 / 40%)" },
+    "dialog": { "$type": "shadow", "$value": "0 8px 28px 0 rgb(0 0 0 / 55%)" }
+  },
+  "page": {
+    "padding": { "$type": "dimension", "$value": "12px", "$description": "大屏端 W4 页面四周间距 12px" },
+    "menuItemHeight": { "$type": "dimension", "$value": "54px", "$description": "大屏端侧边导航行高 54px" },
+    "btnMinWidth": { "$type": "dimension", "$value": "80px", "$description": "大屏端常规按钮最小宽度 80px" }
+  }
+}

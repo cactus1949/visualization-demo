@@ -9,6 +9,11 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@ztt/ui": ["../packages/ztt-ui/src/index.ts"],
+      "@ztt/ui/*": ["../packages/ztt-ui/src/*"]
+    },
     "types": ["vite/client"]
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"],

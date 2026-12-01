@@ -1,0 +1,61 @@
+{
+  "name": "@ztt/ui",
+  "version": "1.0.0",
+  "description": "中国铁塔两翼业务 UIUE 规范（Q/ZTT 4002/4003/4004—2024）设计系统、Element Plus 主题桥接、静态检测门禁与 Playwright 巡检工具",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/generated/tokens.ts",
+    "./tokens.css": "./src/generated/tokens.css",
+    "./theme.css": "./src/styles/theme.css",
+    "./stylelint": "./lint/stylelint.config.mjs",
+    "./eslint": "./lint/eslint.config.mjs",
+    "./audit": "./audit/checks.mjs"
+  },
+  "bin": {
+    "ztt-ui-audit": "./audit/cli.mjs"
+  },
+  "scripts": {
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "lint:css": "stylelint --config lint/stylelint.config.mjs \"src/**/*.{css,vue}\" \"playground/**/*.{css,vue}\"",
+    "lint:vue": "eslint --config lint/eslint.config.mjs src playground",
+    "lint:ui": "npm run lint:css && npm run lint:vue",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "node --test tests/tokens.test.mjs tests/lint.test.mjs tests/logic.test.mjs",
+    "dev": "vite",
+    "build": "npm run tokens:build && npm run typecheck && vite build",
+    "audit": "node audit/cli.mjs"
+  },
+  "peerDependencies": {
+    "element-plus": "^2.9.0",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.50.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "postcss-html": "^2.0.0",
+    "style-dictionary": "^5.0.0",
+    "stylelint": "^18.0.0",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-recommended-vue": "^2.0.0",
+    "stylelint-config-standard": "^41.0.0",
+    "stylelint-config-standard-vue": "^2.0.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
+    "vue-eslint-parser": "^10.4.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "element-plus": "^2.14.8",
+    "playwright-core": "^1.58.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

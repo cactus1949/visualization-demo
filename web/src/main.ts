@@ -3,7 +3,12 @@ import ElementPlus from "element-plus";
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import "element-plus/dist/index.css";
 import "element-plus/theme-chalk/dark/css-vars.css";
+import "@ztt/ui/theme.css";
+import { setZttTheme } from "@ztt/ui";
 import App from "./App.vue";
 import "./style.css";
+
+// 默认应用中国铁塔大屏端蓝色主题（Q/ZTT 4003—2024）
+setZttTheme("screen-blue");
 
 createApp(App).use(ElementPlus, { locale: zhCn, size: "small" }).mount("#app");

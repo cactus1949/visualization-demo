@@ -1,0 +1,360 @@
+/* 中国铁塔两翼业务 UIUE 规范（Q/ZTT 4002 / 4003 / 4004—2024）
+ * Element Plus 全局主题桥接样式：所有值均引用 --ztt-* Design Tokens。
+ */
+@import url("../generated/tokens.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root,
+[data-ztt-theme],
+html.dark[data-ztt-theme] {
+  --el-font-family: var(--ztt-font-family-base);
+  --el-font-size-extra-small: var(--ztt-font-size-xs);
+  --el-font-size-small: var(--ztt-font-size-sm);
+  --el-font-size-base: var(--ztt-font-size-md);
+  --el-font-size-medium: var(--ztt-font-size-lg);
+  --el-font-size-large: var(--ztt-font-size-xl);
+  --el-font-size-extra-large: var(--ztt-font-size-2xl);
+
+  --el-border-radius-base: var(--ztt-radius-base);
+  --el-border-radius-small: var(--ztt-radius-base);
+  --el-border-radius-round: var(--ztt-radius-round);
+
+  --el-color-primary: var(--ztt-color-primary);
+  --el-color-primary-light-3: var(--ztt-color-primary-hover);
+  --el-color-primary-light-5: var(--ztt-color-primary-disabled);
+  --el-color-primary-light-7: var(--ztt-color-primary-disabled);
+  --el-color-primary-light-8: var(--ztt-color-primary-tint);
+  --el-color-primary-light-9: var(--ztt-color-primary-tint);
+  --el-color-primary-dark-2: var(--ztt-color-primary-active);
+
+  --el-color-success: var(--ztt-color-success);
+  --el-color-success-light-8: var(--ztt-color-success-border);
+  --el-color-success-light-9: var(--ztt-color-success-bg);
+
+  --el-color-warning: var(--ztt-color-warning);
+  --el-color-warning-light-8: var(--ztt-color-warning-border);
+  --el-color-warning-light-9: var(--ztt-color-warning-bg);
+
+  --el-color-danger: var(--ztt-color-danger);
+  --el-color-danger-light-8: var(--ztt-color-danger-border);
+  --el-color-danger-light-9: var(--ztt-color-danger-bg);
+  --el-color-error: var(--ztt-color-danger);
+
+  --el-color-info: var(--ztt-color-info-muted);
+  --el-color-info-light-8: var(--ztt-color-info-border);
+  --el-color-info-light-9: var(--ztt-color-info-bg);
+
+  --el-bg-color: var(--ztt-color-bg-surface);
+  --el-bg-color-page: var(--ztt-color-bg-page);
+  --el-bg-color-overlay: var(--ztt-color-bg-overlay);
+
+  --el-text-color-primary: var(--ztt-color-text-primary);
+  --el-text-color-regular: var(--ztt-color-text-regular);
+  --el-text-color-secondary: var(--ztt-color-text-secondary);
+  --el-text-color-placeholder: var(--ztt-color-text-secondary);
+  --el-text-color-disabled: var(--ztt-color-text-disabled);
+
+  --el-border-color: var(--ztt-color-border);
+  --el-border-color-light: var(--ztt-color-divider);
+  --el-border-color-lighter: var(--ztt-color-divider);
+  --el-border-color-extra-light: var(--ztt-color-divider);
+  --el-border-color-hover: var(--ztt-color-border-hover);
+
+  --el-fill-color: var(--ztt-color-bg-subtle);
+  --el-fill-color-light: var(--ztt-color-bg-subtle);
+  --el-fill-color-lighter: var(--ztt-color-bg-subtle);
+  --el-fill-color-blank: var(--ztt-color-bg-surface);
+  --el-disabled-bg-color: var(--ztt-color-bg-subtle);
+  --el-disabled-text-color: var(--ztt-color-text-disabled);
+  --el-disabled-border-color: var(--ztt-color-border);
+
+  --el-overlay-color-lighter: var(--ztt-mask-dark);
+  --el-mask-color: var(--ztt-mask-light);
+  --el-box-shadow-light: var(--ztt-shadow-sm);
+  --el-box-shadow: var(--ztt-shadow-dialog);
+
+  --el-component-size: var(--ztt-control-height-md);
+  --el-component-size-small: var(--ztt-control-height-sm);
+  --el-component-size-large: var(--ztt-control-height-lg);
+
+  --el-transition-duration: var(--ztt-motion-duration-enter);
+  --el-transition-duration-fast: var(--ztt-motion-duration-leave);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ztt-color-bg-page);
+  color: var(--ztt-color-text-primary);
+  font-family: var(--ztt-font-family-base);
+  font-size: var(--ztt-font-size-md);
+  line-height: var(--ztt-font-line-height-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 数字突出指标（Q/ZTT 4003 & 4004 4.2.1.3） */
+.ztt-num {
+  font-family: var(--ztt-font-family-number);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 标准卡片容器（4.4 / 4.5 / 9.6） */
+.ztt-card {
+  background-color: var(--ztt-color-bg-surface);
+  border: 1px solid var(--ztt-color-divider);
+  border-radius: var(--ztt-radius-base);
+  box-shadow: var(--ztt-shadow-sm);
+  padding: var(--ztt-space-3);
+}
+
+/* 按钮尺寸与四态（5.1.2 / 5.1.3） */
+.el-button {
+  height: var(--ztt-control-height-md);
+  min-width: var(--ztt-page-btn-min-width);
+  padding: 0 var(--ztt-space-3);
+  border-radius: var(--ztt-radius-base);
+  font-size: var(--ztt-font-size-md);
+  font-weight: var(--ztt-font-weight-medium);
+  transition:
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-linear),
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-linear),
+    color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-linear),
+    opacity var(--ztt-motion-duration-fast) var(--ztt-motion-ease-linear);
+}
+
+.el-button--small {
+  height: var(--ztt-control-height-sm);
+  min-width: var(--ztt-control-btn-min-width-sm);
+  padding: 0 var(--ztt-space-3);
+  font-size: var(--ztt-font-size-sm);
+}
+
+.el-button--large {
+  height: var(--ztt-control-height-lg);
+  min-width: var(--ztt-control-btn-min-width-lg);
+  padding: 0 var(--ztt-space-4);
+  font-size: var(--ztt-font-size-lg);
+}
+
+.el-button--primary {
+  --el-button-text-color: var(--ztt-color-primary-text);
+  --el-button-hover-text-color: var(--ztt-color-primary-text);
+  --el-button-active-text-color: var(--ztt-color-primary-text);
+  --el-button-disabled-text-color: var(--ztt-color-primary-text);
+  --el-button-bg-color: var(--ztt-color-primary);
+  --el-button-border-color: var(--ztt-color-primary);
+  --el-button-hover-bg-color: var(--ztt-color-primary-hover);
+  --el-button-hover-border-color: var(--ztt-color-primary-hover);
+  --el-button-active-bg-color: var(--ztt-color-primary-active);
+  --el-button-active-border-color: var(--ztt-color-primary-active);
+  --el-button-disabled-bg-color: var(--ztt-color-primary-disabled);
+  --el-button-disabled-border-color: var(--ztt-color-primary-disabled);
+}
+
+.el-button--primary.is-plain {
+  --el-button-text-color: var(--ztt-color-primary);
+  --el-button-bg-color: var(--ztt-color-bg-surface);
+  --el-button-border-color: var(--ztt-color-primary);
+  --el-button-hover-text-color: var(--ztt-color-primary-text);
+  --el-button-hover-bg-color: var(--ztt-color-primary-hover);
+  --el-button-hover-border-color: var(--ztt-color-primary-hover);
+}
+
+.el-button.is-link,
+.el-button.is-text {
+  min-width: auto;
+  height: auto;
+  padding: var(--ztt-space-1) var(--ztt-space-2);
+}
+
+.el-button--primary.is-link,
+.el-button--primary.is-text {
+  color: var(--ztt-color-info);
+}
+
+.el-button--danger.is-link,
+.el-button--danger.is-text {
+  color: var(--ztt-color-danger);
+}
+
+.el-button.is-link:hover,
+.el-button.is-text:hover {
+  opacity: 0.6;
+}
+
+.el-button.is-link:active,
+.el-button.is-text:active {
+  opacity: 0.8;
+}
+
+.el-button.is-link.is-disabled,
+.el-button.is-text.is-disabled {
+  opacity: 0.4;
+}
+
+/* 输入框 / 选择器固定 32px（8.3 / 8.5） */
+.el-input,
+.el-select {
+  --el-input-border-color: var(--ztt-color-border);
+  --el-input-hover-border-color: var(--ztt-color-border-hover);
+  --el-input-focus-border-color: var(--ztt-color-border-focus);
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  min-height: var(--ztt-control-height-md);
+  border-radius: var(--ztt-radius-base);
+}
+
+.el-form-item.is-error .el-input,
+.el-form-item.is-error .el-select {
+  --el-input-border-color: var(--ztt-color-danger);
+  --el-input-hover-border-color: var(--ztt-color-danger);
+  --el-input-focus-border-color: var(--ztt-color-danger);
+}
+
+/* 图表内小尺寸输入框 28px（4003 8.3.2.2） */
+.ztt-control-compact .el-input__wrapper,
+.ztt-control-compact .el-select__wrapper {
+  min-height: var(--ztt-control-height-compact);
+  font-size: var(--ztt-font-size-sm);
+}
+
+/* 警告横幅 7.4 精准边框与背景 */
+.el-alert {
+  border-radius: var(--ztt-radius-base);
+  border-width: 1px;
+  border-style: solid;
+}
+
+.el-alert--info.is-light {
+  background-color: var(--ztt-color-info-bg);
+  border-color: var(--ztt-color-info-border);
+  color: var(--ztt-color-text-primary);
+}
+
+.el-alert--warning.is-light {
+  background-color: var(--ztt-color-warning-bg);
+  border-color: var(--ztt-color-warning-border);
+  color: var(--ztt-color-text-primary);
+}
+
+.el-alert--success.is-light {
+  background-color: var(--ztt-color-success-bg);
+  border-color: var(--ztt-color-success-border);
+  color: var(--ztt-color-text-primary);
+}
+
+.el-alert--error.is-light {
+  background-color: var(--ztt-color-danger-bg);
+  border-color: var(--ztt-color-danger-border);
+  color: var(--ztt-color-text-primary);
+}
+
+/* 表格规范（9.1.1：表头 40px、行高 46px、左对齐） */
+.el-table {
+  --el-table-header-bg-color: var(--ztt-color-bg-subtle);
+  --el-table-row-hover-bg-color: var(--ztt-color-primary-tint);
+  --el-table-border-color: var(--ztt-color-divider);
+  --el-table-header-text-color: var(--ztt-color-text-primary);
+  --el-table-text-color: var(--ztt-color-text-regular);
+  font-size: var(--ztt-font-size-md);
+}
+
+.el-table th.el-table__cell {
+  height: var(--ztt-control-height-lg);
+  padding: 0;
+  font-weight: var(--ztt-font-weight-semibold);
+}
+
+.el-table td.el-table__cell {
+  height: var(--ztt-control-table-row-height);
+  padding: 0;
+}
+
+/* 分割线（5.5：1px + 12px 间距） */
+.el-divider--horizontal {
+  margin: var(--ztt-space-3) 0;
+  border-top: 1px solid var(--ztt-color-divider);
+}
+
+.el-divider--vertical {
+  margin: 0 var(--ztt-space-3);
+  border-left: 1px solid var(--ztt-color-divider);
+}
+
+/* 弹窗遮罩与标题栏（5.6.1 / 7.6） */
+.el-overlay {
+  background-color: var(--ztt-mask-dark);
+}
+
+.el-dialog {
+  border-radius: var(--ztt-radius-base);
+  box-shadow: var(--ztt-shadow-dialog);
+  padding: 0;
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--ztt-control-dialog-header-height);
+  margin: 0;
+  padding: 0 var(--ztt-control-dialog-header-height) 0 var(--ztt-space-3);
+  border-bottom: 1px solid var(--ztt-color-divider);
+}
+
+.el-dialog__headerbtn {
+  top: 0;
+  right: 0;
+  width: var(--ztt-control-dialog-header-height);
+  height: var(--ztt-control-dialog-header-height);
+}
+
+.el-dialog__title {
+  font-size: var(--ztt-font-size-lg);
+  line-height: var(--ztt-font-line-height-lg);
+  font-weight: var(--ztt-font-weight-semibold);
+  color: var(--ztt-color-text-primary);
+}
+
+.el-dialog__body {
+  padding: var(--ztt-space-3);
+}
+
+.el-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ztt-space-3);
+  padding: var(--ztt-space-3);
+  border-top: 1px solid var(--ztt-color-divider);
+}
+
+/* 文字提示与弹出框最大宽 600px（7.7.2 / 7.8.2） */
+.el-popper {
+  max-width: var(--ztt-control-tooltip-max-width);
+}
+
+/* 滚动条 6px（9.13） */
+::-webkit-scrollbar {
+  width: var(--ztt-control-scrollbar-width);
+  height: var(--ztt-control-scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ztt-color-scrollbar);
+  border-radius: var(--ztt-radius-round);
+}

@@ -1,0 +1,55 @@
+{
+  "color": {
+    "primary": { "$type": "color", "$value": "#0DC985", "$description": "Q/ZTT 4003 4.1.3 大屏绿色主题" },
+    "primaryActive": { "$type": "color", "$value": "rgba(13, 201, 133, 0.8)" },
+    "primaryHover": { "$type": "color", "$value": "rgba(13, 201, 133, 0.6)" },
+    "primaryDisabled": { "$type": "color", "$value": "rgba(13, 201, 133, 0.4)" },
+    "primaryTint": { "$type": "color", "$value": "rgba(13, 201, 133, 0.16)" },
+    "primaryText": { "$type": "color", "$value": "#FFFFFF" },
+
+    "success": { "$type": "color", "$value": "#15BD94" },
+    "successBg": { "$type": "color", "$value": "rgba(21, 189, 148, 0.16)" },
+    "successBorder": { "$type": "color", "$value": "rgba(21, 189, 148, 0.45)" },
+
+    "warning": { "$type": "color", "$value": "#FB913C" },
+    "warningBg": { "$type": "color", "$value": "rgba(251, 145, 60, 0.16)" },
+    "warningBorder": { "$type": "color", "$value": "rgba(251, 145, 60, 0.45)" },
+
+    "danger": { "$type": "color", "$value": "#ED5158" },
+    "dangerBg": { "$type": "color", "$value": "rgba(237, 81, 88, 0.16)" },
+    "dangerBorder": { "$type": "color", "$value": "rgba(237, 81, 88, 0.45)" },
+
+    "info": { "$type": "color", "$value": "#F9FF6C", "$description": "图 4.10 绿色主题高亮文字" },
+    "infoMuted": { "$type": "color", "$value": "#909399" },
+    "infoBg": { "$type": "color", "$value": "rgba(13, 201, 133, 0.16)" },
+    "infoBorder": { "$type": "color", "$value": "rgba(13, 201, 133, 0.45)" },
+
+    "navBg": { "$type": "color", "$value": "#0A1C16" },
+    "navText": { "$type": "color", "$value": "#FFFFFF" },
+    "bgPage": { "$type": "color", "$value": "#081611" },
+    "bgSurface": { "$type": "color", "$value": "#0F241C" },
+    "bgOverlay": { "$type": "color", "$value": "#143025" },
+    "bgSubtle": { "$type": "color", "$value": "rgba(13, 201, 133, 0.12)" },
+
+    "textPrimary": { "$type": "color", "$value": "#FFFFFF", "$description": "图 4.10 绿色主题主要文字" },
+    "textRegular": { "$type": "color", "$value": "rgba(255, 255, 255, 0.85)" },
+    "textSecondary": { "$type": "color", "$value": "rgba(255, 255, 255, 0.7)" },
+    "textDisabled": { "$type": "color", "$value": "rgba(255, 255, 255, 0.4)" },
+
+    "border": { "$type": "color", "$value": "rgba(13, 201, 133, 0.28)" },
+    "borderHover": { "$type": "color", "$value": "rgba(13, 201, 133, 0.6)" },
+    "borderFocus": { "$type": "color", "$value": "#0DC985" },
+    "divider": { "$type": "color", "$value": "rgba(255, 255, 255, 0.2)" },
+    "scrollbar": { "$type": "color", "$value": "rgba(13, 201, 133, 0.4)" }
+  },
+  "shadow": {
+    "sm": { "$type": "shadow", "$value": "0 2px 8px 0 rgb(0 0 0 / 32%)" },
+    "lg": { "$type": "shadow", "$value": "0 6px 18px 2px rgb(0 0 0 / 40%)" },
+    "dialog": { "$type": "shadow", "$value": "0 8px 28px 0 rgb(0 0 0 / 55%)" }
+  },
+  "page": {
+    "padding": { "$type": "dimension", "$value": "12px" },
+    "menuItemHeight": { "$type": "dimension", "$value": "54px" },
+    "btnMinWidth": { "$type": "dimension", "$value": "80px" }
+  }
+}

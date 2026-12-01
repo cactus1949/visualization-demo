@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天津低空飞行任务 · 三种气象读图方式</title>
+<style>
+:root{color-scheme:light;--ink:#183642;--muted:#52696f;--line:#c8d6d4;--teal:#086658}*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:44px 36px 72px}header{margin-bottom:26px}h1{font-size:clamp(28px,4vw,48px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 14px}p{margin:0 0 10px}h2{margin:0 0 9px;font-size:24px;line-height:1.4}h3{font-size:17px;margin:0 0 6px}a{color:#095f66;text-underline-offset:3px}nav{display:flex;gap:20px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--line);margin:22px 0 26px}section{scroll-margin:16px}figure{margin:0 0 35px}figure img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #cbd6d3}figcaption{padding:12px 2px 0;color:var(--muted)}.notes{margin:30px 0;padding-top:27px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}.grid article{border-left:2px solid #87ada3;padding:0 15px}.grid article p:last-child{margin-bottom:0}.sources{font-size:14px}.sources a{margin-right:14px}header p,.notes>p{max-width:83ch}@media(max-width:620px){main{padding:24px 14px}nav{gap:10px 18px}.grid{gap:16px}}
+</style>
+<main>
+<header><h1>飞行航线上的气象风险</h1><p>沿天津同一条巡检航线，先找出预计会遇到阵风的航段，再查看偏航或改变高度后会进入哪片天气。三张设计图使用同一组合成阵风场，点击可查看原图。</p></header>
+<nav aria-label="目录"><a href="#overview">全程与起飞窗口</a><a href="#corridor">航线周边走廊</a><a href="#voxel">风险格与切片</a><a href="#references">参考图读法</a><a href="#scope">项目取舍</a></nav>
+<section id="overview"><h2>全程与起飞窗口</h2><figure><a href="01-route-and-windows.png"><img src="01-route-and-windows.png" alt="地图标出 P4 和 P6，左侧沿线阵风剖面与右侧候选起飞时刻矩阵并列"></a><figcaption>先看计划高度线切过哪些色带。09:30 出发，P6 附近的中心线阵风约 12.8 m/s。右图每一列都是一次完整的候选任务，按各航段的新预计通过时刻重新取数。示例中 11:00 列的综合风险较低，12:00 列有要素缺测。</figcaption></figure></section>
+<section id="corridor"><h2>航线周边走廊与横向剖面</h2><figure><a href="02-weather-corridor.png"><img loading="lazy" src="02-weather-corridor.png" alt="在天津建筑模型上绘制半透明走廊、两层阵风等值面和垂直于航向的断面"></a><figcaption>青框圈出取数范围，橙、红等值面分别勾出达到 10、14 m/s 的位置。面向终点读右图，P4 中心线距地 120 m 时为 7.9 m/s，向右 150 m、距地 145 m 时为 15.8 m/s。下方两行分别表示计划航迹与同里程周围的最高等级，帮助区分航线穿越与邻近风险。</figcaption></figure></section>
+<section id="voxel"><h2>三维风险体素与水平切片</h2><figure><a href="03-risk-voxels.png"><img loading="lazy" src="03-risk-voxels.png" alt="同一片阵风区用三维格子表示，前排部分格子仅有边框，右图展开指定高度"></a><figcaption>每格表示一小块空间，颜色表示该格中心在预计通过时刻的阵风等级。三维图筛出中度及以上，前侧部分格子只留边框。右图保留全部等级，固定在距地 120 m，能看清风险区在航线的哪一边。对照上一张图，同一横向位置升高 25 m 后，示例阵风由 12.6 增至 15.8 m/s。</figcaption></figure></section>
+<section id="references" class="notes"><h2>你给的参考图怎么读</h2><div class="grid">
+<article><h3>航线剖面与时间矩阵</h3><p>第一组图一左侧是沿航线气象垂直剖面，横轴依次经过航路点，纵轴是高度，色带表示所选气象要素的数值。右侧可称为适飞时段评估矩阵，按要素读行、按时刻读列。点位的时间矩阵与整条任务的窗口矩阵有不同的取数范围。</p></article>
+<article><h3>航线高度剖面</h3><p>第一组图二是 ForeFlight 的 Profile View。底部对齐航路点和预计经过时刻，左侧 FL 表示飞行高度层。青线给出计划高度，背景有地形、风羽和天气区块。天津低空任务可用距地米数标高度，沿用同样的对齐方式。<a href="https://cloudfront.foreflight.com/docs/ff/2026-02-v2/2026_02_v2_ForeFlight_Dispatch_Guide.pdf#page=281">ForeFlight 图 7-48</a></p></article>
+<article><h3>三维垂直剖面幕墙</h3><p>第一组图三把同一类剖面竖在地图上，随路径折转，常称 vertical cross section 或 curtain plot。图例 PVU 表示位涡单位，纵轴为气压 hPa，越往上气压越低。幕墙两边的场还需用横切面或体素读取。<a href="https://met3d.readthedocs.io/en/latest/03_user_manual/actors/vertical_cross_section.html">Met.3D 官方说明</a></p></article>
+</div></section>
+<section class="notes"><h2>昆明机场场景里，哪些形式适合天津</h2><div class="grid">
+<article><h3>区域风险格与航迹危险带</h3><p>昆明图一用蓝格表示积冰、棕格表示颠簸，深浅区分程度，沿航迹另画受影响航段。天津可把同一手法用于阵风、风切变或积冰，默认聚焦所选任务。ForeFlight 已有按航线高度筛选预报格、在飞机周围保留透明窗口的交互。<a href="https://foreflight.com/enhancements/weather-in-3d-preview">ForeFlight 官方演示</a></p></article>
+<article><h3>雷达体扫与跑道告警</h3><p>昆明图二的反射率用 dBZ 表示，PPI 是固定仰角的平面位置显示。风廓线柱描述测站上方随高度变化的风。图三的红框是指定跑道的风切变或微下击暴流告警走廊，标签给出位置与逆风损失。可借用框选与标注方式，实际告警需另接对应产品。<a href="file:///Users/jayden/Desktop/产品设计方案_待软件与数据确认/08-近场3D场景/demo-v2/3d/licenses/NOTICE-scene-s3b.md">昆明数据说明</a></p></article>
+<article><h3>体积云与程序化闪电</h3><p>昆明用 Three.js 0.186.1 和 postprocessing 6.39.5。专用 CloudPass 沿视线对云密度和受光逐步采样，闪电有细分主干、侧枝、亮芯、辉光和云内闪光。天津可在天气演示模式沿用这种效果。任务图保留航线和高风险格的可见性。<a href="file:///Users/jayden/Desktop/产品设计方案_待软件与数据确认/08-近场3D场景/demo-v2/3d/licenses/NOTICE-scene-s3a.md">昆明组件说明</a></p></article>
+</div></section>
+<section id="scope" class="notes"><h2>本项目建议做到哪一步</h2>
+<p><strong>首版交互。</strong>输入起降点、起飞时间、巡航高度和阈值模板。地图显示分级航段与起降状态，点选告警后同时定位地图、剖面和预计通过时刻，显示主导要素、数值、单位和触发阈值。改高度或起飞时刻后重算整程。依据为<a href="../../flight-decision-plan.md">当前工作计划第二阶段</a>，自动绕飞深度和分级阈值仍待确认。</p>
+<p><strong>周边风险。</strong>参考包已有航路点气象、起降评估和建议窗口。走廊视图还要按横向偏移、高度及预计通过时刻访问气象网格。天津示例网格的阵风有 40 层，现成的 risk_level 只有水平两维。体素需用分层要素和选定阈值逐格计算，空值单列。候选绕飞路线还应重新核算时间、天气和障碍物约束。</p>
+<p><strong>天气演示。</strong>当前数据中的总云量、低云量是二维百分比，可用于表现覆盖程度。要标出真实的云底、云顶或落雷点，需要相应的云垂直信息、闪电定位或预警源。机场雷达体扫、跑道逆风损失在昆明案例中均为模拟产品。</p>
+<p><strong>示例口径。</strong>示意航线全长 9.6 km，巡航高度为距地 120 m。评估走廊左右各 300 m，上下各 60 m。阵风阈值为 8、10、14 m/s。格子的显示尺寸为沿程 100 m × 横向 60 m × 垂向 25 m。上述尺寸、阈值及起飞窗口只用于对比展示方式。</p>
+</section></main></html>

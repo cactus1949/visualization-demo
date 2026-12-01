@@ -1,0 +1,97 @@
+{
+  "font": {
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Noto Sans SC\", Arial, sans-serif",
+        "$description": "Q/ZTT 4003 & 4004 4.2.1 默认系统字体 + 思源黑体备用，严禁无版权商用字体"
+      },
+      "number": {
+        "$type": "fontFamily",
+        "$value": "\"DIN Pro\", \"DIN Alternate\", -apple-system, BlinkMacSystemFont, Arial, sans-serif",
+        "$description": "Q/ZTT 4003 & 4004 4.2.1.3 数字突出指标字体，无授权时自动降级系统默认英文字体"
+      }
+    },
+    "size": {
+      "xs": { "$type": "dimension", "$value": "10px", "$description": "底部导航、小卡片（PC）" },
+      "sm": { "$type": "dimension", "$value": "12px", "$description": "辅助说明、标签、提示文字、小按钮" },
+      "md": { "$type": "dimension", "$value": "14px", "$description": "正文、表格、常规按钮、输入框（主字号）" },
+      "lg": { "$type": "dimension", "$value": "16px", "$description": "一级标题、弹窗标题、卡片标题、大按钮" },
+      "xl": { "$type": "dimension", "$value": "18px", "$description": "大标题（PC）" },
+      "2xl": { "$type": "dimension", "$value": "20px", "$description": "特殊标题（PC）" },
+      "screenTitle": { "$type": "dimension", "$value": "28px", "$description": "大屏顶部标题（<=16字）" },
+      "screenTitleMd": { "$type": "dimension", "$value": "24px", "$description": "大屏顶部标题（17-20字）" },
+      "screenTitleSm": { "$type": "dimension", "$value": "22px", "$description": "大屏顶部标题（21-24字）" }
+    },
+    "lineHeight": {
+      "xs": { "$type": "dimension", "$value": "16px" },
+      "sm": { "$type": "dimension", "$value": "18px" },
+      "md": { "$type": "dimension", "$value": "20px" },
+      "lg": { "$type": "dimension", "$value": "24px" },
+      "xl": { "$type": "dimension", "$value": "26px" },
+      "2xl": { "$type": "dimension", "$value": "30px" },
+      "screenTitle": { "$type": "dimension", "$value": "42px" }
+    },
+    "weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    }
+  },
+  "radius": {
+    "base": { "$type": "dimension", "$value": "4px", "$description": "4.4.1 默认圆角：输入框、搜索框、按钮等" },
+    "lg": { "$type": "dimension", "$value": "8px", "$description": "4.4.2 大圆角：特殊场景" },
+    "round": { "$type": "dimension", "$value": "999px", "$description": "圆形标签、头像、小红点" }
+  },
+  "space": {
+    "1": { "$type": "dimension", "$value": "2px", "$description": "W1 最小间距（特殊情况）" },
+    "2": { "$type": "dimension", "$value": "6px", "$description": "W2 文字与icon、文字与选框间距" },
+    "3": { "$type": "dimension", "$value": "12px", "$description": "W3 模块间/界面内间距、分割线上下间距" },
+    "4": { "$type": "dimension", "$value": "24px", "$description": "W4 页面四周间距（PC）、按钮组合/宽操作项间距" }
+  },
+  "control": {
+    "heightSm": { "$type": "dimension", "$value": "24px", "$description": "小按钮、基础标签高度" },
+    "heightCompact": { "$type": "dimension", "$value": "28px", "$description": "大屏图表内小输入框/选择器高度" },
+    "heightMd": { "$type": "dimension", "$value": "32px", "$description": "常规按钮、输入框、选择器高度" },
+    "heightLg": { "$type": "dimension", "$value": "40px", "$description": "大按钮、PC表头高度" },
+    "tableRowHeight": { "$type": "dimension", "$value": "46px", "$description": "9.1.1 表格单条默认高度" },
+    "dialogHeaderHeight": { "$type": "dimension", "$value": "48px", "$description": "7.6 弹窗标题栏固定高度" },
+    "btnMinWidthSm": { "$type": "dimension", "$value": "48px" },
+    "btnMinWidthMd": { "$type": "dimension", "$value": "60px" },
+    "btnMinWidthLg": { "$type": "dimension", "$value": "80px" },
+    "scrollbarWidth": { "$type": "dimension", "$value": "6px", "$description": "9.13 滚动条宽度" },
+    "tooltipMaxWidth": { "$type": "dimension", "$value": "600px", "$description": "7.7.2 / 7.8.2 文字提示与弹出框最大宽度" }
+  },
+  "layout": {
+    "sidebarWidth": { "$type": "dimension", "$value": "240px" },
+    "sidebarCollapsedWidth": { "$type": "dimension", "$value": "64px" },
+    "bannerHeight": { "$type": "dimension", "$value": "72px", "$description": "4.9.1 / 4.5.5.1 1920分辨率下72px，其他分辨率6.6%" },
+    "topbarHeight": { "$type": "dimension", "$value": "50px" }
+  },
+  "motion": {
+    "durationFast": { "$type": "duration", "$value": "100ms", "$description": "11.3 微小变化：透明度、颜色" },
+    "durationLeave": { "$type": "duration", "$value": "200ms", "$description": "11.3 中等变动或离开视觉区" },
+    "durationEnter": { "$type": "duration", "$value": "300ms", "$description": "11.3 进场、同页位移尺寸变化" },
+    "easeStandard": { "$type": "cubicBezier", "$value": "ease-in-out" },
+    "easeIn": { "$type": "cubicBezier", "$value": "ease-in" },
+    "easeOut": { "$type": "cubicBezier", "$value": "ease-out" },
+    "easeLinear": { "$type": "cubicBezier", "$value": "linear" }
+  },
+  "chart": {
+    "01": { "$type": "color", "$value": "#3A77E5", "$description": "数据01（可随主题色自定义，默认#3A77E5）" },
+    "02": { "$type": "color", "$value": "#67C23A" },
+    "03": { "$type": "color", "$value": "#FAD400" },
+    "04": { "$type": "color", "$value": "#FF9A55" },
+    "05": { "$type": "color", "$value": "#F56C6C" },
+    "06": { "$type": "color", "$value": "#BC58CC" },
+    "07": { "$type": "color", "$value": "#B9A3FB" },
+    "08": { "$type": "color", "$value": "#3C42EE" },
+    "09": { "$type": "color", "$value": "#0FBBA4" },
+    "10": { "$type": "color", "$value": "#00A2FF" }
+  },
+  "mask": {
+    "dark": { "$type": "color", "$value": "rgba(0, 0, 0, 0.7)", "$description": "5.6.1 黑色遮罩层 70%" },
+    "light": { "$type": "color", "$value": "rgba(255, 255, 255, 0.7)", "$description": "5.6.2 白色加载遮罩层 70%" }
+  }
+}

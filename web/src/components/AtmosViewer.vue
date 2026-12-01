@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch, watchEffect } from "vue";
+import { setZttTheme } from "@ztt/ui";
 import { Columns2, Crosshair, Settings, SlidersHorizontal } from "@lucide/vue";
 import "./panelControls.css";
 import * as THREE from "three";
@@ -3857,7 +3858,7 @@ watch(
   (on) => atmos?.setShadows(on && budget.knobs().shadowMapSize > 0),
 );
 watchEffect(() => {
-  document.documentElement.classList.toggle("dark", view.theme === "dark");
+  setZttTheme(view.theme === "dark" ? "screen-blue" : "pc");
 });
 watch(
   () => view.theme,
@@ -4266,34 +4267,34 @@ onBeforeUnmount(() => {
 <style scoped>
 .viewer {
   display: flex;
-  --card: rgba(9, 19, 33, 0.82);
-  --panel: rgba(9, 19, 33, 0.94);
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-active: rgba(95, 211, 230, 0.08);
-  --line: rgba(120, 170, 200, 0.2);
-  --text: #e2eff7;
-  --muted: #87a3b5;
-  --accent: #5fd3e6;
-  --accent-soft: rgba(95, 211, 230, 0.18);
+  --card: color-mix(in srgb, var(--ztt-color-bg-surface) 88%, transparent);
+  --panel: color-mix(in srgb, var(--ztt-color-bg-surface) 95%, transparent);
+  --surface: var(--ztt-color-bg-subtle);
+  --surface-active: var(--ztt-color-primary-tint);
+  --line: var(--ztt-color-border);
+  --text: var(--ztt-color-text-primary);
+  --muted: var(--ztt-color-text-secondary);
+  --accent: var(--ztt-color-primary);
+  --accent-soft: var(--ztt-color-primary-tint);
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
   color: var(--text);
   font:
-    12px/1.45 var(--el-font-family, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
+    var(--ztt-font-size-sm) / var(--ztt-font-line-height-sm) var(--ztt-font-family-base);
 }
 
 .viewer.light {
-  --card: rgba(250, 252, 255, 0.86);
-  --panel: rgba(250, 252, 255, 0.96);
-  --surface: rgba(15, 45, 70, 0.04);
-  --surface-active: rgba(15, 138, 163, 0.08);
-  --line: rgba(60, 90, 110, 0.18);
-  --text: #1c2d3a;
-  --muted: #5d7384;
-  --accent: #0f8aa3;
-  --accent-soft: rgba(15, 138, 163, 0.14);
+  --card: color-mix(in srgb, var(--ztt-color-bg-surface) 92%, transparent);
+  --panel: color-mix(in srgb, var(--ztt-color-bg-surface) 97%, transparent);
+  --surface: var(--ztt-color-bg-subtle);
+  --surface-active: var(--ztt-color-primary-tint);
+  --line: var(--ztt-color-divider);
+  --text: var(--ztt-color-text-primary);
+  --muted: var(--ztt-color-text-secondary);
+  --accent: var(--ztt-color-primary);
+  --accent-soft: var(--ztt-color-primary-tint);
 }
 
 /* globe tab: Cesium's canvas sits underneath; only the overlays take input */

@@ -134,6 +134,14 @@ function cesiumBasePlugin(): Plugin {
 }
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@ztt/ui/theme.css": path.resolve(import.meta.dirname, "../packages/ztt-ui/src/styles/theme.css"),
+      "@ztt/ui/tokens.css": path.resolve(import.meta.dirname, "../packages/ztt-ui/src/generated/tokens.css"),
+      "@ztt/ui/tokens": path.resolve(import.meta.dirname, "../packages/ztt-ui/src/generated/tokens.ts"),
+      "@ztt/ui": path.resolve(import.meta.dirname, "../packages/ztt-ui/src/index.ts"),
+    },
+  },
   plugins: [
     vue(),
     dataPlugin(),
