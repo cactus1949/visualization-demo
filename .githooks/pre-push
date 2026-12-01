@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 优先使用支持 Stylelint 18 / ESLint 10 的 Node 22+（兼容 nvm 环境）
+if [ -d "$HOME/.nvm/versions/node" ]; then
+  NODE22=$(ls -d "$HOME/.nvm/versions/node"/v22.* "$HOME/.nvm/versions/node"/v24.* 2>/dev/null | sort -V | tail -n 1 || true)
+  if [ -n "$NODE22" ]; then
+    export PATH="$NODE22/bin:$PATH"
+  fi
+fi
+
+ROOT=$(git rev-parse --show-toplevel)
+
+echo "▶ [pre-push] 正在执行中国铁塔 UIUE 规范增量门禁检查..."
+
+# 1. 若修改了 packages/ztt-ui，执行全包自检
+if git diff --name-only "@{u}..HEAD" 2>/dev/null | grep -q "^packages/ztt-ui/"; then
+  (cd "$ROOT/packages/ztt-ui" && npm run lint:ui)
+fi
+
+# 2. 对本次推送中改动的 web/src 文件执行 UI 门禁
+(cd "$ROOT/web" && npm run lint:ui:diff)
+
+echo "✔ [pre-push] UIUE 规范门禁通过。"

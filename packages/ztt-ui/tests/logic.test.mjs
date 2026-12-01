@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { evaluateDomAuditSnapshot } from "../audit/checks.mjs";
+import { fixCssText, fixSourceFile } from "../scripts/fix-ui.mjs";
 import {
   actionGapVariant,
   shouldUseIconOnlyActions,
@@ -127,5 +128,30 @@ describe("Playwright DOM 运行时验收断言（Q/ZTT 4002 表 1）", () => {
     ]) {
       assert.ok(rules.has(expected), `应检出违规规则 ${expected}`);
     }
+  });
+});
+
+describe("ztt-ui-fix 自动修正工具", () => {
+  it("自动将 11px/13px、6px 圆角、标准间距与已知色号替换为 --ztt-* Token 且不误改 script", () => {
+    const vue = `<script setup lang="ts">
+const keepHex = "#5fd3e6";
+</script>
+<template><div class="a" /></template>
+<style scoped>
+.a {
+  font-size: 11px;
+  border-radius: 6px;
+  gap: 12px;
+  color: #5fd3e6;
+}
+</style>`;
+    const { code, fixes } = fixSourceFile("Demo.vue", vue);
+    assert.equal(fixes, 4);
+    assert.ok(code.includes('const keepHex = "#5fd3e6";'), "不应误改 script 中的代码");
+    assert.ok(code.includes("font-size: var(--ztt-font-size-sm);"));
+    assert.ok(code.includes("border-radius: var(--ztt-radius-base);"));
+    assert.ok(code.includes("gap: var(--ztt-space-3);"));
+    assert.ok(code.includes("color: var(--ztt-color-primary);"));
+    assert.equal(fixCssText("font-size: 13px;").code, "font-size: var(--ztt-font-size-md);");
   });
 });

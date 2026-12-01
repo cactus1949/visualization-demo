@@ -3,7 +3,7 @@
  * 可拖拽的剖面配置悬浮窗：类型切换、变量、高度/偏移/绘制/框选控制、等值线与折叠样式项。
  */
 import { ref } from "vue";
-import { ChevronDown, ChevronUp, GripHorizontal, X } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import type { SectionKind } from "../render/sections/types";
 import ColormapSelect, { type ColormapOption } from "./ColormapSelect.vue";
 import IconButton from "./IconButton.vue";
@@ -80,7 +80,7 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
   >
     <div class="float-head" @pointerdown="emit('drag-start', $event)">
       <div class="float-title">
-        <GripHorizontal :size="14" class="drag-grip" />
+        <ZttIcon name="gripHorizontal" :size="14" class="drag-grip" />
         <strong>剖面配置</strong>
       </div>
       <span class="float-actions">
@@ -90,11 +90,11 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
           :hint="collapsed ? '展开' : '收起'"
           @click="emit('toggle-collapse')"
         >
-          <ChevronDown v-if="collapsed" :size="15" />
-          <ChevronUp v-else :size="15" />
+          <ZttIcon v-if="collapsed" name="chevronDown" :size="15" />
+          <ZttIcon v-else name="chevronUp" :size="15" />
         </IconButton>
         <IconButton compact label="关闭剖面配置" hint="关闭" @click="emit('close')">
-          <X :size="15" />
+          <ZttIcon name="close" :size="15" />
         </IconButton>
       </span>
     </div>
@@ -263,11 +263,11 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
   width: min(308px, calc(100% - var(--rail-left, 0px) - var(--rail-right, 0px) - 24px));
   max-height: calc(100% - 88px);
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--ztt-radius-lg);
   background: var(--panel);
   border: 1px solid var(--line);
   backdrop-filter: blur(16px);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+  box-shadow: var(--ztt-shadow-dialog);
 }
 
 .section-float.collapsed {
@@ -278,7 +278,7 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 10px;
+  padding: var(--ztt-space-2) var(--ztt-space-3);
   border-bottom: 1px solid var(--line);
   cursor: grab;
   user-select: none;
@@ -291,8 +291,8 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
 .float-title {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--ztt-space-2);
+  font-size: var(--ztt-font-size-md);
 }
 
 .drag-grip {
@@ -301,35 +301,36 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
 
 .float-actions {
   display: inline-flex;
-  gap: 2px;
+  gap: var(--ztt-space-1);
 }
 
 .float-body {
-  padding: 10px 12px 12px;
+  padding: var(--ztt-space-3);
   max-height: min(560px, calc(100vh - 150px));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .mode-picks {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--ztt-space-2);
 }
 
 .mode-picks :deep(.el-button) {
+  min-width: 0;
   margin-left: 0;
-  padding: 5px 9px;
+  padding: var(--ztt-space-2) var(--ztt-space-3);
 }
 
 .range-inputs {
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .range-inputs :deep(.el-checkbox) {
-  margin-right: 2px;
+  margin-right: var(--ztt-space-1);
 }
 
 .num-input {
@@ -350,9 +351,9 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
 .section-tools {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 8px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-lg);
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -360,7 +361,7 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
 .draw-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .draw-actions :deep(.el-button) {
@@ -369,7 +370,7 @@ const SECTION_KINDS: readonly { id: SectionKind; label: string }[] = [
 
 .hint-line {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

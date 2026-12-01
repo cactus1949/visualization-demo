@@ -3,13 +3,13 @@
 .viewer .form-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .viewer .field-label {
   flex: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--ztt-font-size-sm);
   min-width: 32px;
 }
 
@@ -21,20 +21,20 @@
 .viewer .slider-field {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ztt-space-1);
 }
 
 .viewer .slider-field .el-slider {
   height: 22px;
-  padding: 0 6px;
+  padding: 0 var(--ztt-space-2);
 }
 
 .viewer .slider-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--ztt-space-2);
+  font-size: var(--ztt-font-size-sm);
   color: var(--text);
 }
 
@@ -45,7 +45,7 @@
 
 .viewer .slider-head .val {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -58,8 +58,8 @@
 .viewer .row-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
-  padding-top: 2px;
+  gap: var(--ztt-space-1) var(--ztt-space-3);
+  padding-top: var(--ztt-space-1);
 }
 
 .viewer .check-stack .el-checkbox,
@@ -70,37 +70,32 @@
 }
 
 .viewer .inline-collapse {
-  margin-top: 2px;
+  margin-top: var(--ztt-space-1);
   border-top: 1px solid var(--line);
   border-bottom: 0;
   --el-collapse-header-bg-color: transparent;
   --el-collapse-content-bg-color: transparent;
   --el-collapse-border-color: var(--line);
   --el-collapse-header-height: 34px;
-  --el-collapse-header-font-size: 12px;
+  --el-collapse-header-font-size: var(--ztt-font-size-sm);
 }
 
 .viewer .inline-collapse .el-collapse-item__content {
-  padding-bottom: 6px;
+  padding-bottom: var(--ztt-space-2);
 }
 
 .viewer .collapse-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .viewer .panel-warn {
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(255, 194, 71, 0.12);
-  border: 1px solid rgba(255, 194, 71, 0.3);
-  font-size: 11px;
-  line-height: 1.4;
-  color: #ffc247;
-}
-
-.viewer.light .panel-warn {
-  color: #9a6b12;
-  background: rgba(255, 194, 71, 0.18);
+  padding: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-base);
+  background: var(--ztt-color-warning-bg);
+  border: 1px solid var(--ztt-color-warning-border);
+  font-size: var(--ztt-font-size-sm);
+  line-height: var(--ztt-font-line-height-sm);
+  color: var(--ztt-color-warning);
 }

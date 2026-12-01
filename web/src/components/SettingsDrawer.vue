@@ -3,7 +3,7 @@
  * 右侧设置抽屉：分为「粒子」「场景」「色带」三个页签，以及仅在调试模式显示的「调试与裁剪」。
  */
 import { computed, ref } from "vue";
-import { RotateCcw, Save, X } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import type { CutState } from "../render/cuts";
 import type { ColorMode, ParticleParams } from "../render/particles";
 import type { Theme } from "../render/scene";
@@ -86,15 +86,15 @@ function selectParticlePreset(id: ParticlePresetId): void {
     <div class="panel-head">
       <strong>设置</strong>
       <IconButton compact label="关闭设置" hint="关闭" align="start" @click="emit('close')">
-        <X :size="15" />
+        <ZttIcon name="close" :size="15" />
       </IconButton>
     </div>
     <div class="prefs-actions">
       <el-button type="primary" size="small" @click="emit('save')">
-        <Save :size="13" class="btn-ico" />保存
+        <ZttIcon name="save" :size="13" class="btn-ico" />保存
       </el-button>
       <el-button size="small" @click="emit('restore')">
-        <RotateCcw :size="13" class="btn-ico" />恢复默认
+        <ZttIcon name="rotateCcw" :size="13" class="btn-ico" />恢复默认
       </el-button>
     </div>
     <p v-if="prefsMessage" class="prefs-message">{{ prefsMessage }}</p>
@@ -385,7 +385,7 @@ function selectParticlePreset(id: ParticlePresetId): void {
   border-left: 1px solid var(--line);
   color: var(--text);
   z-index: 10;
-  padding: 12px 14px;
+  padding: var(--ztt-space-3);
   display: flex;
   flex-direction: column;
 }
@@ -394,25 +394,25 @@ function selectParticlePreset(id: ParticlePresetId): void {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .panel-head strong {
-  font-size: 13px;
+  font-size: var(--ztt-font-size-md);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .prefs-message {
   color: var(--accent);
-  font-size: 11px;
-  margin: 6px 0 0;
+  font-size: var(--ztt-font-size-sm);
+  margin: var(--ztt-space-2) 0 0;
 }
 
 .prefs-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--ztt-space-2);
+  margin-top: var(--ztt-space-3);
 }
 
 .prefs-actions :deep(.el-button) {
@@ -421,35 +421,35 @@ function selectParticlePreset(id: ParticlePresetId): void {
 }
 
 .btn-ico {
-  margin-right: 4px;
+  margin-right: var(--ztt-space-2);
 }
 
 .settings-tabs {
-  margin-top: 8px;
+  margin-top: var(--ztt-space-2);
 }
 
 .settings-tabs :deep(.el-tabs__header) {
-  margin-bottom: 10px;
+  margin-bottom: var(--ztt-space-3);
 }
 
 .settings-tabs :deep(.el-tabs__item) {
-  font-size: 12px;
-  height: 32px;
-  line-height: 32px;
-  padding: 0 8px;
+  font-size: var(--ztt-font-size-sm);
+  height: var(--ztt-control-height-md);
+  line-height: var(--ztt-control-height-md);
+  padding: 0 var(--ztt-space-2);
 }
 
 .tab-content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 12px;
+  gap: var(--ztt-space-2);
+  padding-bottom: var(--ztt-space-3);
 }
 
 .preset-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .preset-head {
@@ -459,17 +459,17 @@ function selectParticlePreset(id: ParticlePresetId): void {
 }
 
 .custom-tag {
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   color: var(--accent);
-  padding: 1px 6px;
-  border-radius: 999px;
+  padding: var(--ztt-space-1) var(--ztt-space-2);
+  border-radius: var(--ztt-radius-round);
   background: var(--accent-soft);
 }
 
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .preset-grid :deep(.el-button) {
@@ -479,13 +479,13 @@ function selectParticlePreset(id: ParticlePresetId): void {
 
 .stats {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   display: grid;
-  gap: 4px;
+  gap: var(--ztt-space-2);
   word-break: break-all;
 }
 
-@media (max-width: 1100px) {
+@media (width <= 1100px) {
   .settings-rail {
     width: min(320px, calc(100% - 320px));
   }

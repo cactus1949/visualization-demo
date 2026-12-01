@@ -18,7 +18,8 @@
     "./audit": "./audit/checks.mjs"
   },
   "bin": {
-    "ztt-ui-audit": "./audit/cli.mjs"
+    "ztt-ui-audit": "./audit/cli.mjs",
+    "ztt-ui-fix": "./scripts/fix-ui.mjs"
   },
   "scripts": {
     "tokens:build": "node scripts/build-tokens.mjs",

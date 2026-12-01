@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { X } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import { colormapBytes } from "../render/colormaps";
 
 const props = defineProps<{
@@ -130,7 +130,7 @@ const plotH = PLOT_H;
     <div class="plot-head">
       <div class="plot-title">折线展开图</div>
       <el-button text circle size="small" title="关闭" aria-label="关闭" @click="emit('close')">
-        <X :size="14" />
+        <ZttIcon name="close" :size="14" />
       </el-button>
     </div>
     <div class="plot-body">
@@ -173,42 +173,50 @@ const plotH = PLOT_H;
 .unfolded-plot {
   position: absolute;
   left: calc(var(--rail-left, 0px) + 18px);
+
   /* Sit above the bottom-left ColorLegend so axis titles are never covered. */
   bottom: 108px;
-  transition: left 160ms ease;
+  transition: left var(--ztt-motion-duration-leave) var(--ztt-motion-ease-standard);
   box-sizing: border-box;
-  padding: 10px 12px 10px;
-  background: rgba(8, 14, 22, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
+  padding: var(--ztt-space-3);
+  background: var(--ztt-color-bg-overlay);
+  border: 1px solid var(--ztt-color-border);
+  border-radius: var(--ztt-radius-lg);
   z-index: 5;
-  color: #f4fbff;
-  font: 500 11px/1.2 Inter, ui-sans-serif, system-ui, "Noto Sans SC", sans-serif;
+  color: var(--ztt-color-text-primary);
+  font-family: var(--ztt-font-family-base);
+  font-size: var(--ztt-font-size-xs);
+  font-weight: 500;
+  line-height: var(--ztt-font-line-height-xs);
   font-variant-numeric: tabular-nums;
   pointer-events: auto;
 }
+
 .plot-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: var(--ztt-space-2);
 }
-.plot-title { font-size: 12px; }
-.unfolded-plot button {
+.plot-title { font-size: var(--ztt-font-size-sm); }
+
+.unfolded-plot :deep(.el-button) {
   background: none;
   border: 0;
-  color: #dff8ff;
-  font-size: 16px;
+  color: var(--ztt-color-text-primary);
+  font-size: var(--ztt-font-size-lg);
   line-height: 1;
   cursor: pointer;
-  padding: 0 2px;
+  padding: 0 var(--ztt-space-1);
 }
+
 .plot-body {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
+
 .y-col {
   display: flex;
   flex-direction: column;
@@ -216,93 +224,106 @@ const plotH = PLOT_H;
   flex: none;
   width: 46px;
 }
+
 .y-title {
   width: 100%;
   text-align: right;
-  color: #9ab2bf;
-  font-size: 10px;
-  line-height: 1.2;
-  margin-bottom: 4px;
+  color: var(--ztt-color-text-secondary);
+  font-size: var(--ztt-font-size-xs);
+  line-height: var(--ztt-font-line-height-xs);
+  margin-bottom: var(--ztt-space-1);
   white-space: nowrap;
 }
+
 .y-axis {
   position: relative;
   width: 100%;
   flex: none;
 }
+
 .y-axis .tick {
   position: absolute;
   right: 0;
-  color: #9ab2bf;
+  color: var(--ztt-color-text-secondary);
   white-space: nowrap;
 }
+
 .plot-col {
   display: flex;
   flex-direction: column;
   flex: none;
 }
+
 .plot-frame {
   flex: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--ztt-color-border);
   overflow: hidden;
   box-sizing: content-box;
 }
+
 .plot-frame img {
   display: block;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
 }
+
 .x-axis {
   position: relative;
   height: 16px;
-  margin-top: 4px;
+  margin-top: var(--ztt-space-1);
   flex: none;
 }
+
 .x-axis .tick {
   position: absolute;
   top: 0;
-  color: #9ab2bf;
+  color: var(--ztt-color-text-secondary);
   white-space: nowrap;
 }
+
 .x-title {
   text-align: center;
-  color: #9ab2bf;
-  margin-top: 2px;
-  font-size: 10px;
-  line-height: 1.2;
+  color: var(--ztt-color-text-secondary);
+  margin-top: var(--ztt-space-1);
+  font-size: var(--ztt-font-size-xs);
+  line-height: var(--ztt-font-line-height-xs);
 }
+
 .cbar {
   position: relative;
   width: 54px;
   flex: none;
-  margin-top: 16px; /* align with the plot frame under the y-title */
+  margin-top: var(--ztt-space-3);
 }
+
 .cbar img {
   position: absolute;
   left: 0;
   top: 0;
   width: 8px;
   height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--ztt-color-border);
   image-rendering: pixelated;
   box-sizing: border-box;
 }
+
 .cbar-max,
 .cbar-min,
 .cbar-unit {
   position: absolute;
   left: 12px;
-  color: #9ab2bf;
+  color: var(--ztt-color-text-secondary);
   white-space: nowrap;
 }
 .cbar-max { top: 0; }
 .cbar-min { bottom: 0; }
+
 .cbar-unit {
   top: 100%;
-  margin-top: 4px;
-  font-size: 9px;
+  margin-top: var(--ztt-space-1);
+  font-size: var(--ztt-font-size-xs);
   white-space: nowrap;
-  line-height: 1.15;
+  line-height: var(--ztt-font-line-height-xs);
 }
 </style>

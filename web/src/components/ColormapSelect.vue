@@ -65,7 +65,7 @@ function gradientOf(id: string): string {
 .cmap-option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ztt-space-2);
   min-width: 0;
   width: 100%;
 }
@@ -74,8 +74,8 @@ function gradientOf(id: string): string {
   flex: none;
   width: 48px;
   height: 10px;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--ztt-radius-base);
+  border: 1px solid var(--ztt-color-border);
 }
 
 .cmap-name {
@@ -88,8 +88,8 @@ function gradientOf(id: string): string {
 
 .cmap-badge {
   flex: none;
-  font-size: 10px;
-  color: var(--accent, #5fd3e6);
+  font-size: var(--ztt-font-size-xs);
+  color: var(--accent);
   opacity: 0.9;
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { MapPin } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import {
   activeLonLatFormat,
   formatLonLat,
@@ -26,10 +26,10 @@ function toggle(): void {
 
 <template>
   <el-tooltip :content="hint" placement="top" :show-after="250" :hide-after="0">
-    <button type="button" class="lonlat" :class="{ empty: !hasCoords }" :aria-label="hint" @click="toggle">
-      <MapPin :size="13" class="pin" />
+    <el-button text class="lonlat" :class="{ empty: !hasCoords }" :aria-label="hint" @click="toggle">
+      <ZttIcon name="mapPin" :size="13" class="pin" />
       <span>{{ text }}</span>
-    </button>
+    </el-button>
   </el-tooltip>
 </template>
 
@@ -42,18 +42,18 @@ function toggle(): void {
   min-width: 96px;
   height: 28px;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 var(--ztt-space-3);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  border-radius: 8px;
-  border: 1px solid var(--line, rgba(120, 170, 200, 0.22));
-  background: var(--card, rgba(8, 17, 30, 0.8));
+  gap: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-lg);
+  border: 1px solid var(--ztt-color-border);
+  background: var(--card);
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  color: var(--text, #dce9f2);
+  box-shadow: var(--ztt-shadow-sm);
+  color: var(--ztt-color-text-primary);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ztt-font-size-sm);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -61,17 +61,17 @@ function toggle(): void {
   user-select: none;
   pointer-events: auto;
   transition:
-    left 160ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
+    left var(--ztt-motion-duration-leave) var(--ztt-motion-ease-standard),
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .lonlat.empty {
-  color: var(--muted, #87a3b5);
+  color: var(--ztt-color-text-secondary);
 }
 
 .pin {
-  color: var(--accent, #5fd3e6);
+  color: var(--ztt-color-primary);
   flex: none;
 }
 
@@ -80,7 +80,8 @@ function toggle(): void {
 }
 
 .lonlat:hover {
-  border-color: var(--accent, #5fd3e6);
-  color: var(--accent, #5fd3e6);
+  border-color: var(--ztt-color-primary);
+  color: var(--ztt-color-primary);
+  background: var(--card);
 }
 </style>

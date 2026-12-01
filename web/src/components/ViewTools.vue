@@ -4,7 +4,7 @@
  * 只负责交互与视觉反馈，相机动作由 AtmosViewer 交给当前宿主。
  */
 import { ref } from "vue";
-import { Compass, House, Map as MapIcon, Maximize2, Minimize2, Minus, Moon, Plus, Satellite, Sun } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import { ANNOTATION_TOKENS as TK } from "../render/annotations/tokens";
 
 export interface ViewPresetItem {
@@ -48,7 +48,7 @@ function onPickBasemap(style: "img" | "vec"): void {
 <template>
   <div class="view-tools" @pointerdown.stop @wheel.stop>
     <el-tooltip content="正北朝上" placement="left" :show-after="200" :hide-after="0">
-      <button type="button" class="tool compass" aria-label="正北朝上" @click="emit('north')">
+      <el-button text class="tool compass" aria-label="正北朝上" @click="emit('north')">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.55" />
           <g :transform="`rotate(${compassDeg} 12 12)`">
@@ -56,19 +56,19 @@ function onPickBasemap(style: "img" | "vec"): void {
             <path d="M12 20.4 L9.6 11.8 L12 13.6 L14.4 11.8 Z" fill="currentColor" opacity="0.45" />
           </g>
         </svg>
-      </button>
+      </el-button>
     </el-tooltip>
 
     <div class="zoom">
       <el-tooltip content="放大" placement="left" :show-after="200" :hide-after="0">
-        <button type="button" class="tool" aria-label="放大" @click="emit('zoomIn')">
-          <Plus :size="16" :stroke-width="2" />
-        </button>
+        <el-button text class="tool" aria-label="放大" @click="emit('zoomIn')">
+          <ZttIcon name="plus" :size="16" :stroke-width="2" />
+        </el-button>
       </el-tooltip>
       <el-tooltip content="缩小" placement="left" :show-after="200" :hide-after="0">
-        <button type="button" class="tool" aria-label="缩小" @click="emit('zoomOut')">
-          <Minus :size="16" :stroke-width="2" />
-        </button>
+        <el-button text class="tool" aria-label="缩小" @click="emit('zoomOut')">
+          <ZttIcon name="minus" :size="16" :stroke-width="2" />
+        </el-button>
       </el-tooltip>
     </div>
 
@@ -78,21 +78,21 @@ function onPickBasemap(style: "img" | "vec"): void {
       @mouseenter="openMenu = 'view'"
       @mouseleave="openMenu = openMenu === 'view' ? null : openMenu"
     >
-      <button
-        type="button"
+      <el-button
+        text
         class="tool"
         :class="{ active: openMenu === 'view' }"
         aria-label="切换视角"
         @click="openMenu = openMenu === 'view' ? null : 'view'"
       >
-        <Compass :size="16" :stroke-width="1.8" />
-      </button>
+        <ZttIcon name="compass" :size="16" :stroke-width="2" />
+      </el-button>
       <div v-if="openMenu === 'view'" class="flyout-wrap">
         <div class="flyout-card">
-          <button
+          <el-button
             v-for="item in viewPresets"
             :key="item.id"
-            type="button"
+            text
             class="thumb-option"
             @click="onPickView(item.id)"
           >
@@ -136,7 +136,7 @@ function onPickBasemap(style: "img" | "vec"): void {
               </svg>
             </span>
             <span class="thumb-label">{{ item.label }}</span>
-          </button>
+          </el-button>
         </div>
       </div>
     </div>
@@ -147,20 +147,20 @@ function onPickBasemap(style: "img" | "vec"): void {
       @mouseenter="openMenu = 'basemap'"
       @mouseleave="openMenu = openMenu === 'basemap' ? null : openMenu"
     >
-      <button
-        type="button"
+      <el-button
+        text
         class="tool"
         :class="{ active: openMenu === 'basemap' }"
         aria-label="切换底图"
         @click="openMenu = openMenu === 'basemap' ? null : 'basemap'"
       >
-        <Satellite v-if="basemap === 'img'" :size="16" :stroke-width="1.8" />
-        <MapIcon v-else :size="16" :stroke-width="1.8" />
-      </button>
+        <ZttIcon v-if="basemap === 'img'" name="satellite" :size="16" :stroke-width="2" />
+        <ZttIcon v-else name="map" :size="16" :stroke-width="2" />
+      </el-button>
       <div v-if="openMenu === 'basemap'" class="flyout-wrap">
         <div class="flyout-card">
-          <button
-            type="button"
+          <el-button
+            text
             class="thumb-option"
             :class="{ selected: basemap === 'img' }"
             @click="onPickBasemap('img')"
@@ -182,9 +182,9 @@ function onPickBasemap(style: "img" | "vec"): void {
               </svg>
             </span>
             <span class="thumb-label">卫星影像</span>
-          </button>
-          <button
-            type="button"
+          </el-button>
+          <el-button
+            text
             class="thumb-option"
             :class="{ selected: basemap === 'vec' }"
             @click="onPickBasemap('vec')"
@@ -201,7 +201,7 @@ function onPickBasemap(style: "img" | "vec"): void {
               </svg>
             </span>
             <span class="thumb-label">矢量地图</span>
-          </button>
+          </el-button>
         </div>
       </div>
     </div>
@@ -213,35 +213,35 @@ function onPickBasemap(style: "img" | "vec"): void {
       :show-after="200"
       :hide-after="0"
     >
-      <button
-        type="button"
+      <el-button
+        text
         class="tool"
         :aria-label="theme === 'dark' ? '切换浅色主题' : '切换深色主题'"
         @click="emit('toggleTheme')"
       >
-        <Sun v-if="theme === 'dark'" :size="16" :stroke-width="1.8" />
-        <Moon v-else :size="16" :stroke-width="1.8" />
-      </button>
+        <ZttIcon v-if="theme === 'dark'" name="sun" :size="16" :stroke-width="2" />
+        <ZttIcon v-else name="moon" :size="16" :stroke-width="2" />
+      </el-button>
     </el-tooltip>
 
     <el-tooltip content="回到初始视角" placement="left" :show-after="200" :hide-after="0">
-      <button type="button" class="tool" aria-label="回到初始视角" @click="emit('reset')">
-        <House :size="16" :stroke-width="1.8" />
-      </button>
+      <el-button text class="tool" aria-label="回到初始视角" @click="emit('reset')">
+        <ZttIcon name="house" :size="16" :stroke-width="2" />
+      </el-button>
     </el-tooltip>
 
     <el-tooltip :content="fullscreen ? '退出全屏' : '全屏'" placement="left" :show-after="200" :hide-after="0">
-      <button
-        type="button"
+      <el-button
+        text
         class="tool"
         :class="{ active: fullscreen }"
         :aria-label="fullscreen ? '退出全屏' : '全屏'"
         :aria-pressed="fullscreen"
         @click="emit('fullscreen')"
       >
-        <Minimize2 v-if="fullscreen" :size="16" :stroke-width="1.8" />
-        <Maximize2 v-else :size="16" :stroke-width="1.8" />
-      </button>
+        <ZttIcon v-if="fullscreen" name="minimize" :size="16" :stroke-width="2" />
+        <ZttIcon v-else name="maximize" :size="16" :stroke-width="2" />
+      </el-button>
     </el-tooltip>
   </div>
 </template>
@@ -251,19 +251,19 @@ function onPickBasemap(style: "img" | "vec"): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .zoom {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: var(--ztt-radius-lg);
   overflow: hidden;
-  border: 1px solid var(--line, rgba(120, 170, 200, 0.22));
-  background: var(--card, rgba(8, 17, 30, 0.8));
+  border: 1px solid var(--ztt-color-border);
+  background: var(--card);
   backdrop-filter: blur(12px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-  transition: border-color 140ms ease;
+  box-shadow: var(--ztt-shadow-sm);
+  transition: border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .zoom .tool {
@@ -275,47 +275,50 @@ function onPickBasemap(style: "img" | "vec"): void {
 }
 
 .zoom .tool + .tool {
-  border-top: 1px solid var(--line, rgba(120, 170, 200, 0.22));
+  border-top: 1px solid var(--ztt-color-border);
 }
 
 .tool {
   display: grid;
   place-items: center;
+  min-width: 0;
   width: 36px;
   height: 36px;
+  margin: 0;
   padding: 0;
-  border-radius: 10px;
-  border: 1px solid var(--line, rgba(120, 170, 200, 0.22));
-  background: var(--card, rgba(8, 17, 30, 0.8));
-  color: var(--text, #dce9f2);
+  border-radius: var(--ztt-radius-lg);
+  border: 1px solid var(--ztt-color-border);
+  background: var(--card);
+  color: var(--ztt-color-text-primary);
   cursor: pointer;
   backdrop-filter: blur(12px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--ztt-shadow-sm);
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .tool.compass {
   width: 40px;
   height: 40px;
-  border-radius: 999px;
+  border-radius: var(--ztt-radius-round);
 }
 
 .tool:hover {
-  border-color: var(--accent, #5fd3e6);
-  color: var(--accent, #5fd3e6);
+  border-color: var(--ztt-color-primary);
+  color: var(--ztt-color-primary);
+  background: var(--card);
 }
 
 .tool.active {
-  background: var(--accent-soft, rgba(95, 211, 230, 0.2));
-  border-color: var(--accent, #5fd3e6);
-  color: var(--accent, #5fd3e6);
+  background: var(--ztt-color-primary-tint);
+  border-color: var(--ztt-color-primary);
+  color: var(--ztt-color-primary);
 }
 
 .zoom:hover {
-  border-color: var(--accent, #5fd3e6);
+  border-color: var(--ztt-color-primary);
 }
 
 .flyout-anchor {
@@ -329,56 +332,66 @@ function onPickBasemap(style: "img" | "vec"): void {
   right: 100%;
   top: 50%;
   transform: translateY(-50%);
-  padding-right: 10px;
+  padding-right: var(--ztt-space-3);
   z-index: 20;
 }
 
 .flyout-card {
   display: flex;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line, rgba(120, 170, 200, 0.22));
-  background: var(--panel, rgba(9, 19, 33, 0.94));
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-lg);
+  border: 1px solid var(--ztt-color-border);
+  background: var(--panel);
   backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  box-shadow: var(--ztt-shadow-dialog);
 }
 
 .thumb-option {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 8px;
-  border: 1px solid var(--line, rgba(120, 170, 200, 0.22));
-  background: var(--surface, rgba(255, 255, 255, 0.04));
-  color: var(--text, #dce9f2);
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  gap: var(--ztt-space-1);
+  padding: var(--ztt-space-1);
+  border-radius: var(--ztt-radius-lg);
+  border: 1px solid var(--ztt-color-border);
+  background: var(--surface);
+  color: var(--ztt-color-text-primary);
   cursor: pointer;
   transition:
-    border-color 140ms ease,
-    background-color 140ms ease,
-    transform 120ms ease;
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    transform var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
+}
+
+.thumb-option :deep(> span) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ztt-space-1);
 }
 
 .thumb-option:hover {
-  border-color: var(--accent, #5fd3e6);
-  background: var(--surface-active, rgba(95, 211, 230, 0.08));
+  border-color: var(--ztt-color-primary);
+  background: var(--surface-active);
 }
 
 .thumb-option.selected {
-  border-color: var(--accent, #5fd3e6);
-  background: var(--accent-soft, rgba(95, 211, 230, 0.18));
-  color: var(--accent, #5fd3e6);
+  border-color: var(--ztt-color-primary);
+  background: var(--ztt-color-primary-tint);
+  color: var(--ztt-color-primary);
 }
 
 .thumb-img {
   display: block;
   width: 72px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--ztt-radius-base);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--ztt-color-divider);
 }
 
 .thumb-img svg {
@@ -388,9 +401,9 @@ function onPickBasemap(style: "img" | "vec"): void {
 }
 
 .thumb-label {
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: var(--ztt-font-line-height-sm);
   white-space: nowrap;
 }
 </style>

@@ -27,8 +27,9 @@ export function createZttEslintConfig(options = {}) {
         ztt: zttPlugin,
       },
       rules: {
-        // 允许单字业务组件名不强制多词，避免无意义报错
+        // @ztt/ui/eslint 聚焦 UIUE 设计规范门禁，不干扰宿主项目的 Vue 状态传递风格
         "vue/multi-word-component-names": "off",
+        "vue/no-mutating-props": "off",
 
         // 1. 禁止静态内联样式绕过 Stylelint Token 检查
         "vue/no-static-inline-styles": [

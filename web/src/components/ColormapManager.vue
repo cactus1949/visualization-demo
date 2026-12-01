@@ -3,7 +3,7 @@
  * 设置面板内的色带管理模块：浏览内置色带（可一键复制为自定义），并对自定义色带进行增删改。
  */
 import { computed, reactive, ref } from "vue";
-import { Copy, Pencil, Plus, Trash2, X } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import {
   COLORMAPS,
   COLORMAP_LABELS,
@@ -92,34 +92,34 @@ function saveDraft(): void {
     <div class="mgr-head">
       <span class="mgr-hint">自定义色带保存在本地浏览器，粒子与剖面通用。</span>
       <el-button v-if="!editing" type="primary" size="small" @click="startCreate()">
-        <Plus :size="13" class="btn-ico" />新建
+        <ZttIcon name="plus" :size="13" class="btn-ico" />新建
       </el-button>
     </div>
 
     <div v-if="editing" class="editor-card">
       <div class="editor-title">
         <span>{{ editingId ? "编辑色带" : "新建色带" }}</span>
-        <button type="button" class="mini-btn" aria-label="取消" @click="cancelEdit">
-          <X :size="14" />
-        </button>
+        <el-button text class="mini-btn" aria-label="取消" @click="cancelEdit">
+          <ZttIcon name="close" :size="14" />
+        </el-button>
       </div>
       <el-input v-model="draft.label" size="small" placeholder="色带名称，如：暖风强对比" maxlength="24" />
       <div class="preview-bar" :style="{ background: previewGradient }" />
       <div class="stops-wrap">
         <div v-for="(_, i) in draft.stops" :key="i" class="stop-chip">
           <el-color-picker v-model="draft.stops[i]" size="small" />
-          <button
+          <el-button
             v-if="draft.stops.length > 2"
-            type="button"
+            text
             class="stop-del"
             title="删除节点"
             @click="removeStop(i)"
           >
-            <X :size="11" />
-          </button>
+            <ZttIcon name="close" :size="11" />
+          </el-button>
         </div>
         <el-button v-if="draft.stops.length < 8" size="small" plain @click="addStop">
-          <Plus :size="12" />色标
+          <ZttIcon name="plus" :size="12" />色标
         </el-button>
       </div>
       <p v-if="errorMsg" class="editor-err">{{ errorMsg }}</p>
@@ -136,12 +136,12 @@ function saveDraft(): void {
         <div class="row-top">
           <span class="row-name">{{ item.label }}</span>
           <span class="row-actions">
-            <button type="button" class="mini-btn" title="编辑" @click="startEdit(item)">
-              <Pencil :size="13" />
-            </button>
-            <button type="button" class="mini-btn danger" title="删除" @click="emit('delete', item.id)">
-              <Trash2 :size="13" />
-            </button>
+            <el-button text class="mini-btn" title="编辑" @click="startEdit(item)">
+              <ZttIcon name="edit" :size="13" />
+            </el-button>
+            <el-button text class="mini-btn danger" title="删除" @click="emit('delete', item.id)">
+              <ZttIcon name="delete" :size="13" />
+            </el-button>
           </span>
         </div>
         <div class="row-bar" :style="{ background: colormapStopsCss(item.stops) }" />
@@ -153,9 +153,9 @@ function saveDraft(): void {
       <div v-for="id in COLORMAPS" :key="id" class="cmap-row">
         <div class="row-top">
           <span class="row-name">{{ COLORMAP_LABELS[id] ?? id }}</span>
-          <button type="button" class="mini-btn" title="复制为自定义色带" @click="duplicateBuiltin(id)">
-            <Copy :size="13" />
-          </button>
+          <el-button text class="mini-btn" title="复制为自定义色带" @click="duplicateBuiltin(id)">
+            <ZttIcon name="copy" :size="13" />
+          </el-button>
         </div>
         <div class="row-bar" :style="{ background: colormapCss(id) }" />
       </div>
@@ -167,32 +167,32 @@ function saveDraft(): void {
 .cmap-manager {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .mgr-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ztt-space-2);
 }
 
 .mgr-hint {
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   color: var(--muted);
-  line-height: 1.35;
+  line-height: var(--ztt-font-line-height-sm);
 }
 
 .btn-ico {
-  margin-right: 3px;
+  margin-right: var(--ztt-space-1);
 }
 
 .editor-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-3);
+  border-radius: var(--ztt-radius-lg);
   background: var(--surface);
   border: 1px solid var(--accent);
 }
@@ -201,7 +201,7 @@ function saveDraft(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--ztt-font-size-sm);
   font-weight: 600;
 }
 
@@ -209,8 +209,8 @@ function saveDraft(): void {
 .row-bar {
   width: 100%;
   height: 12px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--ztt-radius-base);
+  border: 1px solid var(--ztt-color-border);
 }
 
 .row-bar {
@@ -221,7 +221,7 @@ function saveDraft(): void {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .stop-chip {
@@ -236,10 +236,12 @@ function saveDraft(): void {
   right: -5px;
   display: grid;
   place-items: center;
+  min-width: 0;
   width: 15px;
   height: 15px;
+  margin: 0;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--ztt-radius-round);
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--text);
@@ -247,19 +249,19 @@ function saveDraft(): void {
 }
 
 .stop-del:hover {
-  border-color: #f56c6c;
-  color: #f56c6c;
+  border-color: var(--ztt-color-danger);
+  color: var(--ztt-color-danger);
 }
 
 .editor-err {
   margin: 0;
-  font-size: 11px;
-  color: #f56c6c;
+  font-size: var(--ztt-font-size-sm);
+  color: var(--ztt-color-danger);
 }
 
 .editor-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .editor-actions :deep(.el-button) {
@@ -268,17 +270,17 @@ function saveDraft(): void {
 }
 
 .section-label {
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--ztt-space-1);
+  font-size: var(--ztt-font-size-sm);
   font-weight: 600;
   color: var(--muted);
 }
 
 .empty-tip {
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   color: var(--muted);
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-lg);
   background: var(--surface);
   border: 1px dashed var(--line);
 }
@@ -286,15 +288,15 @@ function saveDraft(): void {
 .cmap-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .cmap-row {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2);
+  border-radius: var(--ztt-radius-lg);
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -303,11 +305,11 @@ function saveDraft(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 
 .row-name {
-  font-size: 12px;
+  font-size: var(--ztt-font-size-sm);
   color: var(--text);
   min-width: 0;
   overflow: hidden;
@@ -317,28 +319,30 @@ function saveDraft(): void {
 
 .row-actions {
   display: inline-flex;
-  gap: 2px;
+  gap: var(--ztt-space-1);
 }
 
 .mini-btn {
   display: grid;
   place-items: center;
+  min-width: 0;
   width: 22px;
   height: 22px;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ztt-radius-base);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
 }
 
 .mini-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ztt-color-bg-subtle);
   color: var(--accent);
 }
 
 .mini-btn.danger:hover {
-  color: #f56c6c;
+  color: var(--ztt-color-danger);
 }
 </style>

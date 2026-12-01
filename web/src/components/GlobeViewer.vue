@@ -586,101 +586,92 @@ onUnmounted(teardown);
   width: 100%;
   height: 100%;
 }
+
 .globe-host {
   position: absolute;
   inset: 0;
 }
+
 .globe-host :deep(.cesium-credit-logoContainer) {
   display: none !important;
 }
+
 /* left of AtmosViewer's 300 px panel (right: 14px) */
 .globe-panel {
   position: absolute;
   top: 14px;
   right: 328px;
   width: 210px;
-  padding: 10px 12px;
-  background: rgba(8, 16, 28, 0.88);
-  border: 1px solid rgba(120, 170, 200, 0.22);
-  border-radius: 6px;
-  font-size: 13px;
+  padding: var(--ztt-space-3);
+  background: var(--ztt-color-bg-overlay);
+  border: 1px solid var(--ztt-color-border);
+  border-radius: var(--ztt-radius-base);
+  color: var(--ztt-color-text-primary);
+  font-size: var(--ztt-font-size-md);
   z-index: 10;
 }
+
 .row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 6px 0;
+  gap: var(--ztt-space-2);
+  margin: var(--ztt-space-2) 0;
 }
+
 .exag {
   display: block;
-  margin: 6px 0;
+  margin: var(--ztt-space-2) 0;
 }
+
 .exag input {
   display: block;
   width: 100%;
-  margin: 3px 0 0;
-  accent-color: #5fd3e6;
+  margin: var(--ztt-space-1) 0 0;
+  accent-color: var(--ztt-color-primary);
 }
-.globe.light .exag input {
-  accent-color: #0f8aa3;
-}
+
 .row button {
   background: transparent;
-  border: 1px solid rgba(120, 170, 200, 0.3);
-  color: #87a3b5;
-  border-radius: 4px;
-  padding: 1px 8px;
+  border: 1px solid var(--ztt-color-border);
+  color: var(--ztt-color-text-secondary);
+  border-radius: var(--ztt-radius-base);
+  padding: var(--ztt-space-1) var(--ztt-space-2);
 }
+
 .row button.on {
-  color: #e7f2f8;
-  border-color: #5fd3e6;
+  color: var(--ztt-color-text-primary);
+  border-color: var(--ztt-color-primary);
 }
+
 .warn {
-  color: #f5c46b;
-  margin: 6px 0;
+  color: var(--ztt-color-warning);
+  margin: var(--ztt-space-2) 0;
 }
+
 .muted {
-  color: #87a3b5;
-  margin: 6px 0 0;
+  color: var(--ztt-color-text-secondary);
+  margin: var(--ztt-space-2) 0 0;
 }
+
 .globe-error {
   position: absolute;
   left: 50%;
   top: 40%;
   transform: translateX(-50%);
   max-width: 560px;
-  color: #f5c46b;
+  color: var(--ztt-color-warning);
 }
 
-.globe.light .globe-panel {
-  background: rgba(250, 252, 255, 0.93);
-  border-color: rgba(60, 90, 110, 0.2);
-  color: #1c2d3a;
-}
-.globe.light .row button {
-  color: #5d7384;
-  border-color: rgba(60, 90, 110, 0.3);
-}
-.globe.light .row button.on {
-  color: #1c2d3a;
-  border-color: #0f8aa3;
-}
-.globe.light .muted {
-  color: #5d7384;
-}
 .globe.light .globe-panel select,
 .globe.light .globe-panel input[type="checkbox"] {
-  color: #1c2d3a;
-  background: #f7fafc;
-  accent-color: #0f8aa3;
-  border: 1px solid rgba(60, 90, 110, 0.35);
+  color: var(--ztt-color-text-primary);
+  background: var(--ztt-color-bg-surface);
+  accent-color: var(--ztt-color-primary);
+  border: 1px solid var(--ztt-color-border);
 }
+
 .globe.light .globe-panel select {
-  border-radius: 4px;
-  padding: 1px 4px;
-}
-.globe.light .warn {
-  color: #9a6b12;
+  border-radius: var(--ztt-radius-base);
+  padding: var(--ztt-space-1);
 }
 </style>

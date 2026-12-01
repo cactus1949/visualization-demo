@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch, watchEffect } from "vue";
 import { setZttTheme } from "@ztt/ui";
-import { Columns2, Crosshair, Settings, SlidersHorizontal } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import "./panelControls.css";
 import * as THREE from "three";
 import type { ViewHost } from "../host/types";
@@ -4178,7 +4178,7 @@ onBeforeUnmount(() => {
           :pressed="section.enabled"
           @click="onSectionMain"
         >
-          <Columns2 :size="17" />
+          <ZttIcon name="columns" :size="17" />
         </IconButton>
         <IconButton
           v-if="section.enabled && !sectionFloatOpen"
@@ -4187,7 +4187,7 @@ onBeforeUnmount(() => {
           :pressed="sectionFloatOpen"
           @click="onSectionSettings"
         >
-          <SlidersHorizontal :size="17" />
+          <ZttIcon name="sliders" :size="17" />
         </IconButton>
         <IconButton
           label="探针"
@@ -4195,7 +4195,7 @@ onBeforeUnmount(() => {
           :pressed="layers.probe"
           @click="layers.probe = !layers.probe"
         >
-          <Crosshair :size="17" />
+          <ZttIcon name="crosshair" :size="17" />
         </IconButton>
         <IconButton
           label="设置"
@@ -4203,7 +4203,7 @@ onBeforeUnmount(() => {
           :pressed="settingsOpen"
           @click="openSettings"
         >
-          <Settings :size="17" />
+          <ZttIcon name="settings" :size="17" />
         </IconButton>
       </div>
 
@@ -4267,8 +4267,8 @@ onBeforeUnmount(() => {
 <style scoped>
 .viewer {
   display: flex;
-  --card: color-mix(in srgb, var(--ztt-color-bg-surface) 88%, transparent);
-  --panel: color-mix(in srgb, var(--ztt-color-bg-surface) 95%, transparent);
+  --card: color-mix(in sRGB, var(--ztt-color-bg-surface) 88%, transparent);
+  --panel: color-mix(in sRGB, var(--ztt-color-bg-surface) 95%, transparent);
   --surface: var(--ztt-color-bg-subtle);
   --surface-active: var(--ztt-color-primary-tint);
   --line: var(--ztt-color-border);
@@ -4286,8 +4286,8 @@ onBeforeUnmount(() => {
 }
 
 .viewer.light {
-  --card: color-mix(in srgb, var(--ztt-color-bg-surface) 92%, transparent);
-  --panel: color-mix(in srgb, var(--ztt-color-bg-surface) 97%, transparent);
+  --card: color-mix(in sRGB, var(--ztt-color-bg-surface) 92%, transparent);
+  --panel: color-mix(in sRGB, var(--ztt-color-bg-surface) 97%, transparent);
   --surface: var(--ztt-color-bg-subtle);
   --surface-active: var(--ztt-color-primary-tint);
   --line: var(--ztt-color-divider);
@@ -4332,13 +4332,13 @@ onBeforeUnmount(() => {
   top: 12px;
   right: calc(var(--rail-right, 0px) + 12px);
   display: flex;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 12px;
+  padding: var(--ztt-space-1);
+  gap: var(--ztt-space-1);
+  border-radius: var(--ztt-radius-lg);
   background: var(--card);
   border: 1px solid var(--line);
   backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--ztt-shadow-lg);
 }
 
 .view-tools {
@@ -4348,13 +4348,15 @@ onBeforeUnmount(() => {
   bottom: 18px;
 }
 
-@media (max-width: 1100px) {
+@media (width <= 1100px) {
   .view-tools.raised {
     bottom: 96px;
   }
+
   .viewer:has(.settings-rail) :deep(.element-rail) {
     width: 44px;
   }
+
   .viewer:has(.settings-rail) :deep(.rail-body) {
     display: none;
   }
@@ -4374,8 +4376,8 @@ onBeforeUnmount(() => {
   bottom: 52px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: left 160ms ease;
+  gap: var(--ztt-space-2);
+  transition: left var(--ztt-motion-duration-leave) var(--ztt-motion-ease-standard);
 }
 
 .profile-box {
@@ -4383,7 +4385,7 @@ onBeforeUnmount(() => {
   z-index: 5;
   left: calc(var(--rail-left, 0px) + 16px);
   top: 16px;
-  transition: left 160ms ease;
+  transition: left var(--ztt-motion-duration-leave) var(--ztt-motion-ease-standard);
 }
 
 .draw-chip {
@@ -4394,14 +4396,14 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(10, 22, 34, 0.88);
-  border: 1px solid rgba(92, 225, 255, 0.55);
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2) var(--ztt-space-3);
+  border-radius: var(--ztt-radius-round);
+  background: var(--ztt-color-bg-overlay);
+  border: 1px solid var(--ztt-color-border-hover);
   backdrop-filter: blur(10px);
-  color: #d8f6ff;
-  font-size: 12px;
+  color: var(--ztt-color-text-primary);
+  font-size: var(--ztt-font-size-sm);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -4410,8 +4412,8 @@ onBeforeUnmount(() => {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5ce1ff;
-  box-shadow: 0 0 6px #5ce1ff;
+  background: var(--ztt-color-primary);
+  box-shadow: var(--ztt-shadow-sm);
 }
 
 .gpu-notice {
@@ -4421,11 +4423,11 @@ onBeforeUnmount(() => {
   right: calc(var(--rail-right, 0px) + 16px);
   bottom: 92px;
   margin: 0;
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: var(--ztt-space-2) var(--ztt-space-3);
+  border-radius: var(--ztt-radius-lg);
   background: var(--panel);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--ztt-font-size-md);
 }
 </style>

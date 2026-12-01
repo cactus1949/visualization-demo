@@ -5,11 +5,11 @@
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  font-family: Inter, ui-sans-serif, system-ui, "Noto Sans SC", sans-serif;
+  font-family: var(--ztt-font-family-base);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  line-height: 1.2;
-  color: #f4fbff;
+  line-height: var(--ztt-font-line-height-sm);
+  color: var(--ztt-color-text-primary);
 }
 
 .anno-overlay svg {
@@ -32,30 +32,30 @@
 .anno-dot {
   border-radius: 50%;
   box-sizing: border-box;
-  background: #5ce1ff;
-  box-shadow: 0 0 0 1px rgba(8, 14, 22, 0.85), 0 0 2px rgba(0, 0, 0, 0.45);
+  background: var(--ztt-color-primary);
+  box-shadow: var(--ztt-shadow-sm);
 }
 
 .anno-dot.is-handle {
-  box-shadow: 0 0 0 1px rgba(8, 14, 22, 0.85), 0 0 2px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--ztt-shadow-sm);
 }
 
 .anno-dot.is-selected {
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(8, 14, 22, 0.45);
+  box-shadow: var(--ztt-shadow-lg);
 }
 
 .anno-dot.is-disabled,
 .anno-label.is-disabled {
-  background: #8a97a3;
+  background: var(--ztt-color-info-muted);
 }
 
 .anno-label {
-  color: #f4fbff;
-  background: rgba(8, 14, 22, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  padding: 2px 6px;
-  font-size: 11px;
+  color: var(--ztt-color-text-primary);
+  background: var(--ztt-color-bg-overlay);
+  border: 1px solid var(--ztt-color-border);
+  border-radius: var(--ztt-radius-round);
+  padding: var(--ztt-space-1) var(--ztt-space-2);
+  font-size: var(--ztt-font-size-sm);
   white-space: nowrap;
   letter-spacing: 0.01em;
 }
@@ -72,11 +72,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 0 0 1px rgba(8, 14, 22, 0.85), 0 0 3px rgba(0, 0, 0, 0.45);
-  color: #08141c;
-  font-size: 11px;
+  border-radius: var(--ztt-radius-round);
+  border: 1px solid var(--ztt-color-border);
+  box-shadow: var(--ztt-shadow-sm);
+  color: var(--ztt-color-bg-page);
+  font-size: var(--ztt-font-size-sm);
   line-height: 1;
   letter-spacing: 0;
   will-change: transform, opacity;
@@ -84,16 +84,16 @@
 
 .anno-grip.is-selected,
 .anno-grip.is-dragging {
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(8, 14, 22, 0.45);
+  box-shadow: var(--ztt-shadow-lg);
 }
 
 .anno-grip.is-disabled {
-  background: #8a97a3;
-  color: #08141c;
+  background: var(--ztt-color-info-muted);
+  color: var(--ztt-color-bg-page);
 }
 
 .anno-grip-icon {
   pointer-events: none;
-  font-size: 12px;
+  font-size: var(--ztt-font-size-sm);
   font-weight: 700;
 }

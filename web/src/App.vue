@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue";
 import AtmosViewer, { type ViewSnapshot } from "./components/AtmosViewer.vue";
+import ScreenBanner from "./components/ScreenBanner.vue";
 import { loadFormats } from "./formats/types";
 
 // Cesium is only downloaded when the globe view is opened.
@@ -66,6 +67,12 @@ const showPanel = computed(() => !embedded);
 
 <template>
   <div class="shell">
+    <ScreenBanner
+      v-if="showPanel"
+      :globe="globe"
+      :format-id="format"
+      @set-cesium="onSetCesium"
+    />
     <GlobeViewer
       v-if="globe"
       class="shell-view"

@@ -3,7 +3,7 @@
  * 左侧图层与场景面板：地面色斑、体渲染、风粒子卡片（支持就地展开常用参数）及场景开关。
  */
 import { reactive } from "vue";
-import { Box, ChevronDown, ChevronUp, Layers, PanelLeftClose, PanelLeftOpen, Wind } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 import IconButton from "./IconButton.vue";
 import RangeSlider from "./RangeSlider.vue";
 
@@ -77,8 +77,8 @@ const layerExpanded = reactive({
         placement="right"
         @click="emit('toggle-open')"
       >
-        <PanelLeftClose v-if="open" :size="16" />
-        <PanelLeftOpen v-else :size="16" />
+        <ZttIcon v-if="open" name="panelLeftClose" :size="16" />
+        <ZttIcon v-else name="panelLeftOpen" :size="16" />
       </IconButton>
     </div>
 
@@ -86,19 +86,19 @@ const layerExpanded = reactive({
       <div class="layer-block">
         <div class="layer-card" :class="{ active: layers.ground }">
           <div class="layer-row">
-            <Layers class="layer-mark" :size="15" />
+            <ZttIcon name="layers" class="layer-mark" :size="15" />
             <span class="layer-name">地面色斑</span>
-            <button
+            <el-button
               v-if="layers.ground && layers.groundVar !== 'none' && Number.isFinite(layers.groundFilterMin)"
-              type="button"
+              text
               class="layer-expand"
               :aria-expanded="layerExpanded.ground"
               :title="layerExpanded.ground ? '收起参数' : '展开参数'"
               @click="layerExpanded.ground = !layerExpanded.ground"
             >
-              <ChevronUp v-if="layerExpanded.ground" :size="14" />
-              <ChevronDown v-else :size="14" />
-            </button>
+              <ZttIcon v-if="layerExpanded.ground" name="chevronUp" :size="14" />
+              <ZttIcon v-else name="chevronDown" :size="14" />
+            </el-button>
             <el-switch
               :model-value="layers.ground"
               size="small"
@@ -110,7 +110,6 @@ const layerExpanded = reactive({
             class="layer-select"
             :class="{ idle: !layers.ground }"
             :model-value="layers.groundVar"
-            size="small"
             aria-label="地面变量"
             @update:model-value="emit('select-ground-var', String($event))"
           >
@@ -138,19 +137,19 @@ const layerExpanded = reactive({
 
         <div class="layer-card" :class="{ active: layers.volume }">
           <div class="layer-row">
-            <Box class="layer-mark" :size="15" />
+            <ZttIcon name="box" class="layer-mark" :size="15" />
             <span class="layer-name">体渲染</span>
-            <button
+            <el-button
               v-if="layers.volume"
-              type="button"
+              text
               class="layer-expand"
               :aria-expanded="layerExpanded.volume"
               :title="layerExpanded.volume ? '收起参数' : '展开参数'"
               @click="layerExpanded.volume = !layerExpanded.volume"
             >
-              <ChevronUp v-if="layerExpanded.volume" :size="14" />
-              <ChevronDown v-else :size="14" />
-            </button>
+              <ZttIcon v-if="layerExpanded.volume" name="chevronUp" :size="14" />
+              <ZttIcon v-else name="chevronDown" :size="14" />
+            </el-button>
             <el-switch
               :model-value="layers.volume"
               size="small"
@@ -162,7 +161,6 @@ const layerExpanded = reactive({
             class="layer-select"
             :class="{ idle: !layers.volume }"
             :model-value="layers.volumeVar"
-            size="small"
             aria-label="体渲染变量"
             @update:model-value="emit('select-volume-var', String($event))"
           >
@@ -201,19 +199,19 @@ const layerExpanded = reactive({
 
         <div class="layer-card" :class="{ active: layers.particles }">
           <div class="layer-row">
-            <Wind class="layer-mark" :size="15" />
+            <ZttIcon name="wind" class="layer-mark" :size="15" />
             <span class="layer-name">风粒子</span>
-            <button
+            <el-button
               v-if="layers.particles"
-              type="button"
+              text
               class="layer-expand"
               :aria-expanded="layerExpanded.particles"
               :title="layerExpanded.particles ? '收起参数' : '展开参数'"
               @click="layerExpanded.particles = !layerExpanded.particles"
             >
-              <ChevronUp v-if="layerExpanded.particles" :size="14" />
-              <ChevronDown v-else :size="14" />
-            </button>
+              <ZttIcon v-if="layerExpanded.particles" name="chevronUp" :size="14" />
+              <ZttIcon v-else name="chevronDown" :size="14" />
+            </el-button>
             <el-switch
               :model-value="layers.particles"
               size="small"
@@ -297,7 +295,7 @@ const layerExpanded = reactive({
   border-right: 1px solid var(--line);
   color: var(--text);
   z-index: 10;
-  transition: width 160ms ease;
+  transition: width var(--ztt-motion-duration-leave) var(--ztt-motion-ease-standard);
 }
 
 .element-rail.collapsed {
@@ -308,62 +306,58 @@ const layerExpanded = reactive({
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2) var(--ztt-space-3);
   border-bottom: 1px solid var(--line);
 }
 
 .rail-title {
-  font-size: 13px;
+  font-size: var(--ztt-font-size-md);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .element-rail.collapsed .rail-head {
   justify-content: center;
-  padding: 8px 4px;
+  padding: var(--ztt-space-2) var(--ztt-space-1);
 }
 
 .layer-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-3);
 }
 
 .layer-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-2) var(--ztt-space-3);
+  border-radius: var(--ztt-radius-lg);
   background: var(--surface);
   border: 1px solid var(--line);
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease;
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .layer-card.active {
   background: var(--surface-active);
-  border-color: rgba(95, 211, 230, 0.35);
-}
-
-:global(.viewer.light) .layer-card.active {
-  border-color: rgba(15, 138, 163, 0.35);
+  border-color: var(--ztt-color-border-hover);
 }
 
 .layer-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ztt-space-2);
   min-height: 24px;
 }
 
 .layer-mark {
   flex: none;
   color: var(--muted);
-  transition: color 140ms ease;
+  transition: color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .layer-card.active .layer-mark {
@@ -387,17 +381,19 @@ const layerExpanded = reactive({
 .layer-expand {
   display: grid;
   place-items: center;
+  min-width: 0;
   width: 22px;
   height: 22px;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ztt-radius-base);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
   transition:
-    background-color 120ms ease,
-    color 120ms ease;
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .layer-expand:hover {
@@ -408,20 +404,20 @@ const layerExpanded = reactive({
 .layer-extras {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 6px;
+  gap: var(--ztt-space-2);
+  padding-top: var(--ztt-space-2);
   border-top: 1px solid var(--line);
 }
 
 .scene-group {
-  padding: 10px 12px 14px;
+  padding: var(--ztt-space-3);
   border-top: 1px solid var(--line);
 }
 
 .scene-title {
   color: var(--muted);
-  margin-bottom: 6px;
-  font-size: 11px;
+  margin-bottom: var(--ztt-space-2);
+  font-size: var(--ztt-font-size-sm);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -430,15 +426,15 @@ const layerExpanded = reactive({
 .check-stack {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ztt-space-1);
 }
 
 .scene-sub {
-  margin: 2px 0 4px 12px;
-  padding: 4px 0 4px 10px;
+  margin: var(--ztt-space-1) 0 var(--ztt-space-1) var(--ztt-space-3);
+  padding: var(--ztt-space-1) 0 var(--ztt-space-1) var(--ztt-space-3);
   border-left: 2px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ztt-space-2);
 }
 </style>

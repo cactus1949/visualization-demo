@@ -29,8 +29,8 @@ const tipPlacement = computed(
     :enterable="false"
     popper-class="icon-btn-tooltip"
   >
-    <button
-      type="button"
+    <el-button
+      text
       class="icon-btn"
       :class="{ compact }"
       :aria-label="label"
@@ -38,7 +38,7 @@ const tipPlacement = computed(
       @click="$emit('click')"
     >
       <slot />
-    </button>
+    </el-button>
   </el-tooltip>
 </template>
 
@@ -48,24 +48,26 @@ const tipPlacement = computed(
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   width: 34px;
   height: 34px;
+  margin: 0;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--ztt-radius-lg);
   background: transparent;
-  color: var(--text, #dce9f2);
+  color: var(--text);
   cursor: pointer;
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
+    background-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    border-color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard),
+    color var(--ztt-motion-duration-fast) var(--ztt-motion-ease-standard);
 }
 
 .icon-btn.compact {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--ztt-radius-base);
 }
 
 .icon-btn :deep(svg) {
@@ -81,18 +83,18 @@ const tipPlacement = computed(
 }
 
 .icon-btn:hover {
-  background: var(--el-fill-color, rgba(120, 170, 200, 0.14));
-  color: var(--accent, #5fd3e6);
+  background: var(--ztt-color-bg-subtle);
+  color: var(--ztt-color-primary);
 }
 
 .icon-btn[aria-pressed="true"] {
-  background: var(--accent-soft, rgba(95, 211, 230, 0.2));
-  border-color: rgba(95, 211, 230, 0.35);
-  color: var(--accent, #5fd3e6);
+  background: var(--ztt-color-primary-tint);
+  border-color: var(--ztt-color-border-hover);
+  color: var(--ztt-color-primary);
 }
 
 .icon-btn:focus-visible {
-  outline: 2px solid var(--accent, #5fd3e6);
+  outline: 2px solid var(--ztt-color-primary);
   outline-offset: 2px;
 }
 </style>

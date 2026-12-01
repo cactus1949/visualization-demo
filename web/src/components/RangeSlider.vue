@@ -53,8 +53,8 @@ const safeMax = computed(() => (props.max > props.min ? props.max : props.min + 
 
 <style scoped>
 .range-slider {
-  padding: 0 6px;
-  margin: 2px 0 4px;
+  padding: 0 var(--ztt-space-2);
+  margin: var(--ztt-space-1) 0;
 }
 
 .range-slider :deep(.el-slider) {
@@ -64,9 +64,9 @@ const safeMax = computed(() => (props.max > props.min ? props.max : props.min + 
 .range-values {
   display: flex;
   justify-content: space-between;
-  margin-top: 2px;
+  margin-top: var(--ztt-space-1);
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   font-variant-numeric: tabular-nums;
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { X } from "@lucide/vue";
+import { ZttIcon } from "@ztt/ui";
 
 export type ProbeVariableOption = { name: string; label: string };
 
@@ -234,7 +234,7 @@ const xTitle = computed(() => (unitText.value ? `${props.label} (${unitText.valu
       <b>{{ pinned ? "固定探针" : "探针" }}</b>
       <span>{{ lon.toFixed(4) }}°E {{ lat.toFixed(4) }}°N</span>
       <el-button v-if="pinned" class="x" text circle size="small" title="关闭" aria-label="关闭" @click="emit('close')">
-        <X :size="14" />
+        <ZttIcon name="close" :size="14" />
       </el-button>
     </div>
     <div class="var-row">
@@ -242,7 +242,7 @@ const xTitle = computed(() => (unitText.value ? `${props.label} (${unitText.valu
       <el-select
         :model-value="variable"
         size="small"
-        style="flex: 1; min-width: 0"
+        class="var-select"
         @update:model-value="emit('update:variable', String($event))"
       >
         <el-option v-for="opt in variables" :key="opt.name" :label="opt.label" :value="opt.name" />
@@ -358,138 +358,164 @@ const xTitle = computed(() => (unitText.value ? `${props.label} (${unitText.valu
 <style scoped>
 .profile {
   width: 288px;
-  padding: 10px 10px 8px;
-  border-radius: 12px;
+  padding: var(--ztt-space-3);
+  border-radius: var(--ztt-radius-lg);
   background: var(--card);
   border: 1px solid var(--line);
   backdrop-filter: blur(12px);
-  font-size: 11px;
+  font-size: var(--ztt-font-size-sm);
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
+
 .head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--ztt-space-2);
+  margin-bottom: var(--ztt-space-2);
 }
+
 .head span {
   color: var(--muted);
 }
+
 .x {
   margin-left: auto;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--ztt-font-size-lg);
   line-height: 1;
   cursor: pointer;
 }
+
 .var-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--ztt-space-2);
+  margin-bottom: var(--ztt-space-2);
   color: var(--muted);
 }
+
+.var-select {
+  flex: 1;
+  min-width: 0;
+}
+
 .follow-check {
   flex: none;
   margin-right: 0;
   height: 24px;
 }
+
 .var-row select {
   flex: 1;
   min-width: 0;
   max-width: 210px;
-  background: rgba(8, 14, 22, 0.7);
+  background: var(--ztt-color-bg-overlay);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: var(--ztt-radius-base);
+  padding: var(--ztt-space-1) var(--ztt-space-2);
   font: inherit;
 }
+
 .chart .grid line {
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: var(--ztt-color-divider);
   stroke-width: 1;
 }
+
 .chart .axis line {
-  stroke: rgba(255, 255, 255, 0.28);
+  stroke: var(--ztt-color-border);
 }
+
 .chart .zero {
-  stroke: rgba(255, 194, 71, 0.55);
+  stroke: var(--ztt-color-warning);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
+
 .chart text {
-  fill: #9ab2bf;
-  font-size: 9px;
+  fill: var(--ztt-color-text-secondary);
+  font-size: var(--ztt-font-size-xs);
 }
+
 .chart .y-title,
 .chart .x-title {
-  fill: #9ab2bf;
-  font-size: 10px;
+  fill: var(--ztt-color-text-secondary);
+  font-size: var(--ztt-font-size-xs);
 }
+
 .series {
   fill: none;
-  stroke: #5ce1ff;
+  stroke: var(--ztt-color-primary);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .chart { cursor: crosshair; }
+
 .hover .cross {
-  stroke: rgba(92, 225, 255, 0.55);
+  stroke: var(--ztt-color-primary-hover);
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
+
 .hover .cross-v {
-  stroke: rgba(92, 225, 255, 0.22);
+  stroke: var(--ztt-color-primary-disabled);
   stroke-width: 1;
   stroke-dasharray: 2 3;
 }
-.hover .halo { fill: rgba(92, 225, 255, 0.22); }
-.hover .dot { fill: #5ce1ff; stroke: #08141c; stroke-width: 1.5; }
+.hover .halo { fill: var(--ztt-color-primary-tint); }
+.hover .dot { fill: var(--ztt-color-primary); stroke: var(--ztt-color-bg-page); stroke-width: 1.5; }
+
 .hover .tip {
-  fill: rgba(8, 16, 24, 0.92);
-  stroke: rgba(92, 225, 255, 0.45);
+  fill: var(--ztt-color-bg-overlay);
+  stroke: var(--ztt-color-border-hover);
   stroke-width: 1;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }
-.chart .hover .tip-k { fill: #9ab2bf; font-size: 9px; }
-.chart .hover .tip-v { fill: #cfe7f0; font-size: 9.5px; }
-.chart .hover .tip-num { fill: #ffffff; font-weight: 600; }
-.hover .tip-mark { fill: #5ce1ff; }
+.chart .hover .tip-k { fill: var(--ztt-color-text-secondary); font-size: var(--ztt-font-size-xs); }
+.chart .hover .tip-v { fill: var(--ztt-color-text-regular); font-size: var(--ztt-font-size-xs); }
+.chart .hover .tip-num { fill: var(--ztt-color-text-primary); font-weight: 600; }
+.hover .tip-mark { fill: var(--ztt-color-primary); }
+
 .peak circle {
-  fill: #ffc247;
-  stroke: #08141c;
+  fill: var(--ztt-color-warning);
+  stroke: var(--ztt-color-bg-page);
   stroke-width: 1;
 }
+
 .peak.is-min circle {
-  fill: #5ce1ff;
+  fill: var(--ztt-color-primary);
 }
+
 .stats {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 6px;
+  gap: var(--ztt-space-1);
+  margin-top: var(--ztt-space-2);
 }
+
 .stat {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: rgba(8, 14, 22, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: var(--ztt-space-2);
+  padding: var(--ztt-space-1) var(--ztt-space-2);
+  border-radius: var(--ztt-radius-base);
+  background: var(--ztt-color-bg-subtle);
+  border: 1px solid var(--ztt-color-divider);
 }
+
 .stat .k {
   color: var(--muted);
 }
+
 .stat .k small {
-  margin-left: 4px;
+  margin-left: var(--ztt-space-1);
 }
+
 .stat .v {
   color: var(--text);
   white-space: nowrap;
