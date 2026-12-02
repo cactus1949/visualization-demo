@@ -46,6 +46,24 @@ button {
 /* Keep Element Plus poppers readable over WebGL / Cesium canvas */
 .el-popper.is-dark,
 .el-select__popper.el-popper,
+.el-dropdown__popper.el-popper,
 .el-color-dropdown {
   backdrop-filter: blur(12px);
+}
+
+.screen-banner-popper .el-dropdown-menu {
+  min-width: 140px;
+  padding: var(--ztt-space-1) 0;
+}
+
+.screen-banner-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ztt-space-2);
+  font-size: var(--ztt-font-size-md);
+  line-height: var(--ztt-font-line-height-md);
+}
+
+.screen-banner-menu-item--danger {
+  color: var(--ztt-color-danger);
 }
